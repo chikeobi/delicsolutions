@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Delic Solutions — More. Better. Faster.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Urbanist:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ─── TOKENS ──────────────────────────────────────── */
+:root {
+  --ff-d: 'Urbanist', sans-serif;
+  --ff-b: 'Manrope', sans-serif;
+  --teal:   #F3F1EA;
+  --blue:   #F3F1EA;
+  --purple: #F3F1EA;
+  --accent: #F3F1EA;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"] {
+  --bg:#0A0A0A; --bg2:#111; --bg3:#181818;
+  --bd:rgba(255,255,255,0.07); --bdh:rgba(255,255,255,0.16);
+  --t1:#F3F1EA; --t2:#DFDBD2; --t3:#C7C1B7;
+  --cbg:#101010; --nav:rgba(10,10,10,0.9); --ph:#161616;
+  --accent:#F3F1EA;
+  --teal:#F3F1EA;
+  --blue:#F3F1EA;
+  --purple:#F3F1EA;
+  --ghost-filter:grayscale(1) brightness(0) invert(1);
+  --ghost-opacity:.11;
+  --mark-filter:brightness(0) invert(1);
+}
+[data-theme="light"] {
+  --bg:#F4F3EF; --bg2:#fff; --bg3:#eee;
+  --bd:rgba(0,0,0,0.07); --bdh:rgba(0,0,0,0.18);
+  --t1:#111111; --t2:#3E3A34; --t3:#6D675E;
+  --cbg:#fff; --nav:rgba(244,243,239,0.9); --ph:#E5E4E0;
+  --accent:#111111;
+  --teal:#111111;
+  --blue:#111111;
+  --purple:#111111;
+  --ghost-filter:grayscale(1) brightness(0);
+  --ghost-opacity:.08;
+  --mark-filter:brightness(0);
+}
+
+/* ─── RESET ───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff-b);background:var(--bg);color:var(--t1);overflow-x:hidden;transition:background .4s,color .4s;line-height:1.5;font-size:16px;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;font-family:var(--ff-b);border:none;background:none;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:.35;}
+
+/* ─── LAYOUT — narrower with side margins ─────────── */
+.wrap{
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+@media(max-width:700px){.wrap{padding:0 1.5rem;}}
+
+#site-main{position:relative;}
+#site-main::before,#site-main::after{
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--bd);
+  pointer-events:none;
+}
+#site-main::before{left:max(.5rem, calc(50% - 560px - 1rem));}
+#site-main::after{right:max(.5rem, calc(50% - 560px - 1rem));}
+@media(max-width:700px){
+  #site-main::before{left:.5rem;}
+  #site-main::after{right:.5rem;}
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);transition:background .4s,transform .3s var(--ease);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 2.5rem;height:62px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.logo-mark{height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark img{width:auto;height:100%;object-fit:contain;display:block;filter:var(--mark-filter);}
+.logo-name{font-family:var(--ff-d);font-size:19px;letter-spacing:-.02em;}
+.logo-name span{color:var(--accent);}
+.nav-links{display:flex;gap:1.75rem;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);transition:color .2s;}
+.nav-links a:hover{color:var(--t1);}
+.nav-r{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+.btn-tog{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--bg2);color:var(--t2);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.btn-tog:hover{border-color:var(--bdh);color:var(--t1);}
+.btn-n{padding:8px 16px;border-radius:var(--r-sm);font-size:12px;font-weight:600;letter-spacing:.04em;transition:all .2s;white-space:nowrap;}
+.btn-n-o{border:1px solid var(--bdh);color:var(--t1);}
+.btn-n-o:hover{border-color:var(--t1);}
+.btn-n-s{background:var(--accent);color:var(--bg);}
+.btn-n-s:hover{opacity:.86;transform:translateY(-1px);}
+.hbg{display:none;flex-direction:column;gap:5px;width:26px;}
+.hbg span{height:1.5px;background:var(--t1);border-radius:2px;}
+.mob-menu{display:none;position:fixed;inset:62px 0 0;background:var(--bg);z-index:999;padding:2rem;flex-direction:column;gap:1.5rem;border-top:1px solid var(--bd);}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:22px;font-family:var(--ff-d);color:var(--t1);border-bottom:1px solid var(--bd);padding-bottom:1rem;}
+
+/* ─── HERO ────────────────────────────────────────── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:62px;position:relative;overflow:hidden;border-bottom:1px solid var(--bd);}
+.hero-body{position:relative;z-index:1;padding:5rem 2.5rem 3.5rem;max-width:1120px;margin:0 auto;width:100%;}
+@media(max-width:700px){.hero-body{padding:4rem 1.5rem 2.5rem;}}
+.hero-eyebrow{display:flex;align-items:center;justify-content:center;width:fit-content;text-align:center;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 auto 1.75rem;opacity:0;animation:fup .8s .2s forwards;padding:8px 14px;border:1px solid var(--bdh);border-radius:999px;background:var(--bg2);}
+.hero-copy{max-width:760px;margin:0 auto 2rem;opacity:0;animation:fup .9s .35s forwards;text-align:center;}
+.hero-h{font-family:var(--ff-d);font-size:clamp(56px,8vw,96px);line-height:.92;letter-spacing:-.05em;}
+.hero-h em{font-style:normal;color:var(--bg);-webkit-text-stroke:2px var(--t1);}
+.hero-sub{font-size:17px;color:var(--t2);line-height:1.65;max-width:620px;margin:1.4rem auto 0;}
+
+.hero-bot{display:flex;flex-direction:column;gap:0;max-width:860px;margin:0 auto;opacity:0;animation:fup .9s .5s forwards;align-items:center;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+/* ─── WORD GRID ───────────────────────────────────── */
+.wg-wrap{position:relative;width:500px;max-width:100%;flex-shrink:0;}
+.wg-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);position:relative;user-select:none;overflow:hidden;}
+.wg-cell{min-height:96px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:1rem 1.25rem;cursor:default;overflow:hidden;}
+.wg-cell:nth-child(3n){border-right:none;}
+.wg-cell:nth-last-child(-n+3){border-bottom:none;}
+.wg-word{font-family:var(--ff-d);font-size:clamp(22px,2.6vw,36px);line-height:.95;letter-spacing:-.04em;color:var(--t1);text-transform:uppercase;display:inline-block;transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1),filter .2s;}
+@keyframes wgRun{0%,100%{transform:translate(0,0);}25%{transform:translate(-2px,1px);}50%{transform:translate(2px,-1px);}75%{transform:translate(-1px,2px);}90%{transform:translate(1px,-2px);}}
+@keyframes wgPulse{0%,100%{text-shadow:0 0 6px rgba(243,241,234,.3),0 0 12px rgba(243,241,234,.1);}50%{text-shadow:0 0 18px rgba(243,241,234,.85),0 0 36px rgba(243,241,234,.35),0 0 60px rgba(243,241,234,.15);}}
+@keyframes wgClose{0%{transform:scale(1);}30%{transform:scale(.7);}60%{transform:scale(1.12);}100%{transform:scale(1);}}
+@keyframes wgRegister{0%{transform:scale(1);}15%{transform:scale(.88) translateY(4px);}45%{transform:scale(1.15) translateY(-3px);}70%{transform:scale(.97) translateY(1px);}100%{transform:scale(1) translateY(0);}}
+@keyframes wgGrab{0%{transform:translateY(0) scale(1);}25%{transform:translateY(-10px) scale(1.1);}55%{transform:translateY(3px) scale(.97);}75%{transform:translateY(-4px) scale(1.04);}100%{transform:translateY(0) scale(1);}}
+.wg-word.fx-run{animation:wgRun .1s linear infinite;}
+.wg-word.fx-glow{animation:wgPulse .9s ease-in-out infinite;}
+.wg-word.fx-close{animation:wgClose .4s cubic-bezier(.34,1.56,.64,1) forwards;}
+.wg-word.fx-register{animation:wgRegister .35s cubic-bezier(.34,1.56,.64,1) forwards;}
+.wg-word.fx-grab{animation:wgGrab .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+.btn-p{padding:16px 34px;background:var(--t1);color:var(--bg);border-radius:var(--r-sm);font-size:15px;font-weight:700;transition:opacity .2s,transform .2s;white-space:nowrap;}
+.btn-p:hover{opacity:.83;transform:translateY(-2px);}
+.btn-o{padding:16px 34px;border:1px solid var(--bdh);color:var(--t1);border-radius:var(--r-sm);font-size:15px;font-weight:700;transition:all .2s;white-space:nowrap;}
+.btn-o:hover{border-color:var(--t1);transform:translateY(-2px);}
+/* ─── ABOUT ───────────────────────────────────────── */
+#about{min-height:100vh;padding:7rem 0 5rem;border-bottom:1px solid var(--bd);display:flex;flex-direction:column;justify-content:flex-start;padding-top:7rem;}
+#about>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;overflow:hidden;}
+.about-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;}
+.about-h{font-family:var(--ff-d);font-size:clamp(28px,3.2vw,46px);line-height:1.02;letter-spacing:-.04em;margin-bottom:1.75rem;}
+.about-h em{font-style:normal;color:var(--t1);}
+.about-p{font-size:15px;color:var(--t2);line-height:1.75;margin-bottom:1.25rem;max-width:480px;}
+.about-grid-col{display:flex;justify-content:flex-end;}
+@media(max-width:860px){.about-cols{grid-template-columns:1fr;gap:3rem;}.about-grid-col{justify-content:flex-start;}}
+
+/* ─── SECTION INTRO ───────────────────────────────── */
+.sec-intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.8rem;margin-bottom:0;padding:1.25rem 1.5rem 1rem;border-bottom:1px solid var(--bd);min-height:auto;}
+.sec-meta{flex:1;min-width:0;width:100%;}
+.sec-title{font-family:var(--ff-d);font-size:clamp(26px,2.8vw,36px);line-height:1.02;letter-spacing:-.04em;margin-bottom:.45rem;overflow-wrap:anywhere;}
+.sec-tag{font-size:14px;color:var(--t2);line-height:1.55;}
+
+/* ─── SOLUTIONS ───────────────────────────────────── */
+#solutions{padding:0;}
+.sol-title-wrap{padding-top:5rem;padding-bottom:0;}
+.sol-big-title{font-family:var(--ff-d);font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.02;color:var(--t1);}
+.sol-group{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:5rem 0;}
+.sol-group>.wrap{display:grid;grid-template-rows:auto auto;}
+.sol-card{border:1px solid var(--bd);overflow:hidden;}
+.sol-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:.85rem;padding:1rem 1.25rem 1.25rem;background:none;border:none;border-radius:0;overflow:visible;}
+.scard{background:var(--cbg);padding:1.75rem 1.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;position:relative;border:none;border-radius:var(--r-md);height:100%;min-height:100%;}
+.scard-left{flex:1;min-width:0;}
+.scard-top{display:grid;grid-template-rows:28px auto;align-content:start;gap:.5rem;margin-bottom:.7rem;min-height:74px;}
+.scard-name{font-size:19px;font-weight:700;color:var(--t1);letter-spacing:-.02em;grid-row:2;align-self:start;}
+.scard-desc{font-size:16px;color:var(--t2);line-height:1.65;}
+.scard-price{display:grid;grid-template-columns:1fr 1fr;align-items:center;flex-shrink:0;padding-top:1rem;padding-bottom:1rem;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);min-width:0;gap:0;width:100%;margin-top:auto;position:relative;}
+.scard-price::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1px;height:72px;background:var(--bd);}
+.pmo{font-family:var(--ff-d);font-size:28px;color:var(--t1);line-height:1;display:flex;align-items:baseline;gap:1px;padding-left:1.5rem;min-width:0;white-space:nowrap;justify-self:end;justify-content:flex-end;width:100%;}
+.pmo-l{font-size:12px;color:var(--t3);}
+.psetup{padding-right:1.5rem;text-align:left;justify-self:start;display:flex;flex-direction:column;align-items:flex-start;line-height:1;gap:.2rem;width:100%;}
+.psetup-amt{font-family:var(--ff-d);font-size:28px;color:var(--t1);line-height:1;white-space:nowrap;}
+.psetup-label{font-size:11px;color:var(--t3);line-height:1.1;text-transform:uppercase;letter-spacing:.08em;}
+
+/* ─── BUNDLES ─────────────────────────────────────── */
+#bundles{padding:5rem 0;border-top:1px solid var(--bd);}
+.bun-h{font-family:var(--ff-d);font-size:clamp(32px,3.8vw,50px);letter-spacing:-.04em;line-height:1.02;margin-bottom:.6rem;}
+.bun-sub{font-size:15px;color:var(--t2);margin-bottom:2.5rem;}
+.bun-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.bun-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);padding:2.25rem;transition:border-color .3s,transform .3s var(--ease);position:relative;}
+.bun-card:hover{border-color:var(--bdh);transform:translateY(-4px);}
+.bun-card.featured{border-color:var(--accent);}
+.bun-badge{position:absolute;top:1.5rem;right:1.5rem;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--accent);color:var(--bg);}
+.bun-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:.4rem;}
+.bun-name{font-family:var(--ff-d);font-size:16px;letter-spacing:-.01em;line-height:1.1;margin-bottom:.6rem;}
+.bun-tag{font-size:16px;color:var(--t2);line-height:1.65;margin-bottom:1.25rem;}
+.bun-list{list-style:none;margin-bottom:1.75rem;}
+.bun-list li{font-size:16px;color:var(--t2);padding:8px 0;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:7px;line-height:1.6;}
+.bun-list li::before{content:'→';color:var(--accent);font-size:11px;flex-shrink:0;}
+.bun-pricing{display:flex;align-items:baseline;gap:.75rem;padding-top:1.25rem;border-top:1px solid var(--bd);margin-bottom:1.25rem;}
+.bmo{font-family:var(--ff-d);font-size:28px;line-height:1;}
+.bmo-l{font-size:12px;color:var(--t3);}
+.bsetup{font-size:12px;color:var(--t3);margin-left:auto;}
+.btn-bun{display:block;width:100%;padding:14px 12px;text-align:center;border-radius:var(--r-sm);font-size:16px;font-weight:600;transition:all .2s;}
+.btn-bun-o{border:1px solid var(--bdh);color:var(--t1);}
+.btn-bun-o:hover{border-color:var(--t1);}
+.btn-bun-s{background:var(--accent);color:var(--bg);}
+.btn-bun-s:hover{opacity:.86;}
+.price-bar{margin-top:2.5rem;padding:1.25rem 1.75rem;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-md);font-size:12px;color:var(--t2);line-height:1.7;}
+.price-bar strong{color:var(--t1);}
+
+/* ─── PROJECTS — horizontal scroll ───────────────── */
+#projects{padding:0;border-top:1px solid var(--bd);}
+.proj-h{font-family:var(--ff-d);font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;line-height:1.02;margin-bottom:.2rem;}
+.proj-sub{font-size:15px;color:var(--t2);}
+.proj-outer{height:700vh;position:relative;}
+.proj-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-top:62px;background:var(--bg);}
+.proj-sticky::before,.proj-sticky::after{content:'';position:absolute;top:0;bottom:0;width:1px;background:var(--bd);z-index:2;pointer-events:none;}
+.proj-sticky::before{left:max(.5rem,calc(50% - 560px - 1rem));}
+.proj-sticky::after{right:max(.5rem,calc(50% - 560px - 1rem));}
+.proj-inner{flex:1;display:flex;flex-direction:column;}
+.proj-hd{flex-shrink:0;padding:2rem 0 1.5rem;}
+.proj-track-wrap{flex:1;overflow:hidden;display:flex;align-items:center;}
+.proj-track{display:flex;align-items:center;gap:2rem;padding:0 0 2rem;will-change:transform;}
+.proj-slide{flex-shrink:0;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;height:min(calc(100vh - 260px),500px);transition:border-color .3s;}
+.proj-slide:hover{border-color:var(--bdh);}
+.ps-ls{aspect-ratio:16/10;}
+.ps-pt{aspect-ratio:9/19;}
+.ps-chrome{width:100%;flex-shrink:0;height:26px;background:var(--bg3);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:5px;padding:0 10px;}
+.ps-cdot{width:7px;height:7px;border-radius:50%;background:var(--t3);}
+.ps-cbar{flex:1;height:12px;background:var(--bd);border-radius:99px;margin-left:8px;}
+.ps-nb{width:100%;flex-shrink:0;height:24px;background:var(--bg3);border-bottom:1px solid var(--bd);position:relative;display:flex;justify-content:center;}
+.ps-nt{width:48px;height:16px;background:var(--bg2);border:1px solid var(--bd);border-top:none;border-radius:0 0 10px 10px;position:absolute;top:0;}
+.ps-fill{flex:1;background:var(--ph);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ps-fill::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 10px,var(--bd) 10px,var(--bd) 11px);opacity:.35;}
+.ps-icon{font-size:32px;opacity:.1;position:relative;z-index:1;}
+.ps-cap{padding:.75rem 1rem;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--bg2);flex-shrink:0;}
+.ps-cname{font-size:12px;font-weight:600;color:var(--t1);display:block;}
+.ps-ctype{font-size:10px;color:var(--t3);}
+.ps-arrow{font-size:12px;color:var(--t3);}
+
+/* ─── TESTIMONIALS — 3 cols ───────────────────────── */
+#testimonials{padding:5rem 0;border-top:1px solid var(--bd);}
+.test-h{font-family:var(--ff-d);font-size:clamp(32px,3.8vw,50px);letter-spacing:-.04em;line-height:1.02;margin-bottom:.6rem;}
+.test-sub{font-size:15px;color:var(--t2);margin-bottom:2.5rem;}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.test-card{padding:1.75rem;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);transition:border-color .3s,transform .3s var(--ease);}
+.test-card:hover{border-color:var(--bdh);transform:translateY(-3px);}
+.stars{color:var(--accent);font-size:13px;margin-bottom:.75rem;letter-spacing:2px;}
+.test-q{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:1rem;font-style:normal;}
+.test-author{display:flex;align-items:center;gap:9px;}
+.test-av{width:34px;height:34px;border-radius:50%;background:var(--bg3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-size:13px;color:var(--t2);flex-shrink:0;}
+.test-name{font-size:12px;font-weight:600;}
+.test-biz{font-size:11px;color:var(--t3);}
+
+/* ─── FAQ ─────────────────────────────────────────── */
+#faq{padding:5rem 0;border-top:1px solid var(--bd);}
+#faq .wrap{max-width:800px;}
+.faq-top{display:flex;align-items:flex-start;gap:3.5rem;margin-bottom:2.5rem;}
+.faq-h{font-family:var(--ff-d);font-size:clamp(32px,3.8vw,50px);letter-spacing:-.04em;line-height:1.02;flex:1;}
+.faq-s{font-size:15px;color:var(--t2);max-width:320px;padding-top:.4rem;line-height:1.7;}
+.faq-item{border-bottom:1px solid var(--bd);}
+.faq-btn{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.5rem 0;font-size:19px;font-weight:600;color:var(--t1);width:100%;text-align:left;transition:color .2s;}
+.faq-btn:hover{color:var(--accent);}
+.faq-ico{width:26px;height:26px;border:1px solid var(--bd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all .3s;color:var(--t2);}
+.faq-item.open .faq-ico{transform:rotate(45deg);border-color:var(--accent);color:var(--accent);}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);}
+.faq-item.open .faq-ans{max-height:300px;}
+.faq-ans-inner{padding-bottom:1.5rem;font-size:17px;color:var(--t2);line-height:1.75;}
+
+/* ─── CTA ─────────────────────────────────────────── */
+#cta{padding:7rem 0;border-top:1px solid var(--bd);text-align:center;position:relative;overflow:hidden;}
+.cta-inner{position:relative;z-index:1;}
+.cta-lbl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;}
+.cta-h{font-family:var(--ff-d);font-size:clamp(44px,6.3vw,78px);line-height:.96;letter-spacing:-.05em;margin-bottom:1.25rem;}
+.cta-h em{font-style:normal;color:var(--t1);}
+.cta-p{font-size:15px;color:var(--t2);margin-bottom:2.5rem;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-cta-s{padding:15px 34px;background:var(--accent);color:var(--bg);border-radius:var(--r-sm);font-size:14px;font-weight:700;transition:all .2s;}
+.btn-cta-s:hover{opacity:.86;transform:translateY(-2px);}
+.btn-cta-o{padding:15px 34px;border:1px solid var(--bdh);color:var(--t1);border-radius:var(--r-sm);font-size:14px;font-weight:600;transition:all .2s;}
+.btn-cta-o:hover{border-color:var(--t1);transform:translateY(-2px);}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:0;padding-bottom:3.5rem;}
+.ft-brand{display:flex;flex-direction:column;gap:1.1rem;align-items:flex-start;}
+.ft-brand-row{display:flex;align-items:center;gap:1.5rem;}
+.ft-logo{height:32px;width:auto;display:block;}
+.ft-tagline{font-size:13px;color:var(--t2);line-height:1.6;}
+.ft-col h4{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:.9rem;}
+.ft-col ul{list-style:none;}
+.ft-col li{margin-bottom:.5rem;}
+.ft-col a{font-size:13px;color:var(--t2);transition:color .2s;}
+.ft-col a:hover{color:var(--t1);}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding-top:0;font-size:12px;color:var(--t3);flex-wrap:wrap;gap:1rem;}
+
+/* ─── REVEAL ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.08s;} .rd2{transition-delay:.16s;} .rd3{transition-delay:.24s;}
+
+/* ─── ANIMATIONS ──────────────────────────────────── */
+@keyframes fup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── CURSOR ──────────────────────────────────────── */
+.cur{position:fixed;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;mix-blend-mode:difference;}
+.cur-ring{position:fixed;width:34px;height:34px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9997;opacity:.45;transition:transform .3s var(--ease),opacity .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:860px){
+  .nav-links,.btn-n{display:none;}
+  .hbg{display:flex;}
+  .nav-inner{padding:0 1.5rem;}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .sol-stack{grid-template-columns:1fr;grid-template-rows:none;}
+  .bun-grid{grid-template-columns:1fr;}
+  .faq-top{flex-direction:column;gap:1rem;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .ft-brand{grid-column:1/-1;}
+  .test-grid{grid-template-columns:1fr;}
+  .proj-outer{height:auto;}
+  .proj-sticky{position:static;height:auto;overflow:visible;padding-top:0;}
+  .proj-hd{padding:3.5rem 1.5rem 1.25rem;}
+  .proj-track-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .proj-track{gap:1.25rem;padding:1rem 1.5rem 2rem;}
+  .proj-slide{height:min(55vw,340px);}
+}
+@media(max-width:600px){
+  .wg-cell{min-height:80px;}
+  .wg-word{font-size:20px;}
+  .ft-top{grid-template-columns:1fr;}
+  .cta-btns{flex-direction:column;}
+  .btn-cta-s,.btn-cta-o{width:100%;text-align:center;}
+  .test-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"><img src="images/logomark.png" alt="Delic Solutions logo mark"/></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#bundles">Bundles</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#cta">Connect</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="btn-tog" id="tog">☀</button>
+      <a href="mailto:hello@delicsolutions.com?subject=Consultation" class="btn-n btn-n-s">Book consultation</a>
+      <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mob-menu" id="mob">
+  <a href="#about"     onclick="cm()">About</a>
+  <a href="#solutions" onclick="cm()">Solutions</a>
+  <a href="#bundles"   onclick="cm()">Bundles</a>
+  <a href="#projects"  onclick="cm()">Projects</a>
+  <a href="#faq"       onclick="cm()">FAQ</a>
+  <a href="#cta"       onclick="cm()">Connect</a>
+  <a href="mailto:hello@delicsolutions.com?subject=Consultation" onclick="cm()">Book consultation →</a>
+</div>
+
+<main id="site-main">
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-body">
+    <div class="hero-copy">
+      <h1 class="hero-h">More business,<br><em>Less busyness.</em></h1>
+      <p class="hero-sub">Done-for-you AI automations for small businesses that capture leads, follow up fast, and keep operations moving without adding more admin to your day.</p>
+    </div>
+
+    <div class="hero-bot">
+      <div class="hero-ctas">
+        <a href="#solutions" class="btn-p">Our Solutions</a>
+        <a href="#projects" class="btn-o">Our Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-cols">
+      <div class="about-text reveal">
+        <h2 class="about-h">We free founders<br>from busywork.</h2>
+        <p class="about-p">AI can remove the mind-numbing, soul-sucking but necessary busy work from your business and replace it with automations that cost you less than you're spending now and give you more joy and freedom. It's a No br<em>AI</em>ner.</p>
+      </div>
+      <div class="about-grid-col reveal">
+        <div class="wg-wrap">
+          <div class="wg-grid" id="wgGrid">
+            <div class="wg-cell" data-word="GET"><span class="wg-word">GET</span></div>
+            <div class="wg-cell" data-word="MORE"><span class="wg-word">MORE</span></div>
+            <div class="wg-cell" data-word="LEADS"><span class="wg-word">LEADS</span></div>
+            <div class="wg-cell" data-word="CLOSE"><span class="wg-word">CLOSE</span></div>
+            <div class="wg-cell" data-word="BETTER"><span class="wg-word">BETTER</span></div>
+            <div class="wg-cell" data-word="DEALS"><span class="wg-word">DEALS</span></div>
+            <div class="wg-cell" data-word="RUN"><span class="wg-word">RUN</span></div>
+            <div class="wg-cell" data-word="FASTER"><span class="wg-word">FASTER</span></div>
+            <div class="wg-cell" data-word="TECH"><span class="wg-word">TECH</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="wrap sol-title-wrap">
+    <h2 class="sol-big-title reveal">Solutions</h2>
+  </div>
+
+  <!-- 01 -->
+  <div class="sol-group grp-t">
+    <div class="wrap">
+      <div class="sol-card">
+      <div class="sec-intro reveal">
+        <div class="sec-meta">
+          <h2 class="sec-title">Get Customers</h2>
+          <p class="sec-tag">Fill your pipeline automatically with people ready to buy.</p>
+        </div>
+      </div>
+      <div class="sol-stack reveal">
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">AI lead capture + qualification</span></div>
+            <p class="scard-desc">Captures every inbound lead from your website, ads, and forms — instantly scores and filters them. Serious buyers get an immediate response; time-wasters never reach your inbox.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$997</span><span class="psetup-label">setup</span></span><span class="pmo">$297<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">AI chat that converts visitors</span></div>
+            <p class="scard-desc">A trained AI agent on your website answers questions, handles objections, and captures contact details 24/7. Turns browsers into booked leads while you sleep.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$1,500</span><span class="psetup-label">setup</span></span><span class="pmo">$397<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Review + reputation automation</span></div>
+            <p class="scard-desc">Sends review requests to happy customers at the right moment. Unhappy customers get routed privately before reaching public platforms. Builds your reputation on autopilot.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$397</span><span class="psetup-label">setup</span></span><span class="pmo">$147<span class="pmo-l">/mo</span></span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="sol-group grp-b">
+    <div class="wrap">
+      <div class="sol-card">
+      <div class="sec-intro reveal">
+        <div class="sec-meta">
+          <h2 class="sec-title">Close Customers</h2>
+          <p class="sec-tag">Respond faster, follow up consistently, convert more.</p>
+        </div>
+      </div>
+      <div class="sol-stack reveal">
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Instant lead response system</span></div>
+            <p class="scard-desc">The moment a lead comes in, they get a personalised response — text, email, or both. Being first to reply is the biggest factor in conversion. This system ensures you never lose that race.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$497</span><span class="psetup-label">setup</span></span><span class="pmo">$197<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Automated follow-up sequences (text + email)</span></div>
+            <p class="scard-desc">Multi-step follow-up campaigns run automatically when leads go quiet. Persistent but never pushy — no lead slips through because someone forgot to follow up.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$497</span><span class="psetup-label">setup</span></span><span class="pmo">$197<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Appointment booking automation</span></div>
+            <p class="scard-desc">Leads self-book into your calendar without back-and-forth. Confirmations and reminders go out automatically. Fewer no-shows, zero manual scheduling.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$397</span><span class="psetup-label">setup</span></span><span class="pmo">$147<span class="pmo-l">/mo</span></span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="sol-group grp-p">
+    <div class="wrap">
+      <div class="sol-card">
+      <div class="sec-intro reveal">
+        <div class="sec-meta">
+          <h2 class="sec-title">Run the Business</h2>
+          <p class="sec-tag">Eliminate the busywork keeping you stuck in admin.</p>
+        </div>
+      </div>
+      <div class="sol-stack reveal">
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">CRM + pipeline automation</span></div>
+            <p class="scard-desc">Contacts move through your pipeline automatically based on their actions — booked, gone quiet, paid. Tags, tasks, and notifications fire without anyone touching it. Your pipeline stays clean on its own.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$750</span><span class="psetup-label">setup</span></span><span class="pmo">$247<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Invoicing + payment reminders</span></div>
+            <p class="scard-desc">Invoices go out the moment a job is done. Unpaid invoices trigger an escalating reminder sequence at 3, 7, and 14 days. Chases clients so you don't have to.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$297</span><span class="psetup-label">setup</span></span><span class="pmo">$97<span class="pmo-l">/mo</span></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-left">
+            <div class="scard-top"><span class="scard-name">Internal workflows + AI agents</span></div>
+            <p class="scard-desc">Automates the internal tasks that drain your team — client onboarding, job assignments, status updates, escalations. AI agents handle the decisions so the system adapts in real time.</p>
+          </div>
+          <div class="scard-price"><span class="psetup"><span class="psetup-amt">$997</span><span class="psetup-label">setup</span></span><span class="pmo">$297<span class="pmo-l">/mo</span></span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- BUNDLES -->
+<section id="bundles">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="bun-h">The fastest way to get started.</h2>
+      <p class="bun-sub">Pick a bundle, we build it. Most clients see results in the first week.</p>
+    </div>
+    <div class="bun-grid">
+      <div class="bun-card reveal rd1">
+        <p class="bun-lbl">Starter Bundle</p>
+        <h3 class="bun-name">Quick Wins Package</h3>
+        <p class="bun-tag">Three fast setups with visible results in week one. Perfect first engagement for any service business.</p>
+        <ul class="bun-list">
+          <li>Missed call text-back</li>
+          <li>Appointment booking system</li>
+          <li>Review + reputation automation</li>
+          <li>Confirmation + reminder sequences</li>
+        </ul>
+        <div class="bun-pricing">
+          <span class="bmo">$491<span class="bmo-l">/mo</span></span>
+          <span class="bsetup">~$1,200 setup</span>
+        </div>
+        <a href="mailto:hello@delicsolutions.com?subject=Starter Bundle" class="btn-bun btn-bun-o">Start with This →</a>
+      </div>
+      <div class="bun-card featured reveal rd2">
+        <span class="bun-badge">Most Popular</span>
+        <p class="bun-lbl">Growth Bundle</p>
+        <h3 class="bun-name">Full Sales Machine</h3>
+        <p class="bun-tag">The complete front-end system for filling and closing your pipeline — running 24/7 without you.</p>
+        <ul class="bun-list">
+          <li>AI lead capture + qualification</li>
+          <li>AI chat that converts visitors</li>
+          <li>Automated follow-up sequences</li>
+          <li>CRM + pipeline automation</li>
+        </ul>
+        <div class="bun-pricing">
+          <span class="bmo">$1,038<span class="bmo-l">/mo</span></span>
+          <span class="bsetup">~$3,500 setup</span>
+        </div>
+        <a href="mailto:hello@delicsolutions.com?subject=Growth Bundle" class="btn-bun btn-bun-s">Get the Full System →</a>
+      </div>
+    </div>
+    <div class="price-bar reveal">
+      <strong>Pricing based on 2025–2026 industry benchmarks.</strong> SMB done-for-you retainers typically run $300–$1,000/mo. High-value niches (roofing, dental, legal, HVAC) regularly command $1,000–$2,500/mo. Custom pricing available — book a call to discuss your needs.
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-outer" id="projOuter">
+    <div class="proj-sticky">
+      <div class="wrap proj-inner">
+
+      <div class="proj-hd">
+        <h2 class="proj-h">Projects</h2>
+      </div>
+
+      <div class="proj-track-wrap">
+        <div class="proj-track" id="projTrack">
+
+          <!-- 1: Landscape -->
+          <div class="proj-slide ps-ls">
+            <div class="ps-chrome"><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cbar"></div></div>
+            <div class="ps-fill"><span class="ps-icon">🖥️</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Lead Capture Page</span><span class="ps-ctype">Website · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 2: Portrait -->
+          <div class="proj-slide ps-pt">
+            <div class="ps-nb"><div class="ps-nt"></div></div>
+            <div class="ps-fill"><span class="ps-icon">📱</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Follow-up Inbox</span><span class="ps-ctype">Mobile · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 3: Landscape -->
+          <div class="proj-slide ps-ls">
+            <div class="ps-chrome"><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cbar"></div></div>
+            <div class="ps-fill"><span class="ps-icon">📊</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Pipeline Dashboard</span><span class="ps-ctype">Website · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 4: Portrait -->
+          <div class="proj-slide ps-pt">
+            <div class="ps-nb"><div class="ps-nt"></div></div>
+            <div class="ps-fill"><span class="ps-icon">💬</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">AI Chat Console</span><span class="ps-ctype">Mobile · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 5: Landscape -->
+          <div class="proj-slide ps-ls">
+            <div class="ps-chrome"><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cbar"></div></div>
+            <div class="ps-fill"><span class="ps-icon">📅</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Booking System</span><span class="ps-ctype">Website · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 6: Portrait -->
+          <div class="proj-slide ps-pt">
+            <div class="ps-nb"><div class="ps-nt"></div></div>
+            <div class="ps-fill"><span class="ps-icon">⭐</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Review Manager</span><span class="ps-ctype">Mobile · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 7: Landscape -->
+          <div class="proj-slide ps-ls">
+            <div class="ps-chrome"><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cdot"></div><div class="ps-cbar"></div></div>
+            <div class="ps-fill"><span class="ps-icon">🤖</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">Automation Dashboard</span><span class="ps-ctype">Website · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+          <!-- 8: Portrait -->
+          <div class="proj-slide ps-pt">
+            <div class="ps-nb"><div class="ps-nt"></div></div>
+            <div class="ps-fill"><span class="ps-icon">🔄</span></div>
+            <div class="ps-cap">
+              <div><span class="ps-cname">CRM View</span><span class="ps-ctype">Mobile · Add screenshot</span></div>
+              <span class="ps-arrow">↗</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — 3 columns -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="test-h">Word on the street.</h2>
+      <p class="test-sub">Real feedback from businesses running our systems.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal rd1">
+        <div class="stars">★★★★★</div>
+        <p class="test-q">"We went from manually chasing every lead to having a system that follows up automatically. We're booking more appointments than ever and I'm not doing a thing differently."</p>
+        <div class="test-author">
+          <div class="test-av">JM</div>
+          <div><p class="test-name">Jamie M.</p><p class="test-biz">HVAC Owner</p></div>
+        </div>
+      </div>
+      <div class="test-card reveal rd2">
+        <div class="stars">★★★★★</div>
+        <p class="test-q">"The review automation alone was worth it. We went from 12 Google reviews to over 80 in three months. Clients mention our reviews before they even call."</p>
+        <div class="test-author">
+          <div class="test-av">SR</div>
+          <div><p class="test-name">Sara R.</p><p class="test-biz">Dental Practice Manager</p></div>
+        </div>
+      </div>
+      <div class="test-card reveal rd3">
+        <div class="stars">★★★★★</div>
+        <p class="test-q">"The intake automation has saved us hours every week. Clients get answers fast and we only talk to the serious ones. Worth every cent."</p>
+        <div class="test-author">
+          <div class="test-av">DK</div>
+          <div><p class="test-name">David K.</p><p class="test-biz">Attorney</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-top reveal">
+      <h2 class="faq-h">Just the FAQs.</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">Do I need any technical knowledge?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">None at all. We build, configure, and test everything for you. Once it's live, the systems run on their own. You'll get a simple walkthrough, but there's nothing technical to manage day-to-day.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">What software or tools do I need to have already?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">In most cases, very little. We work with the tools you already use and integrate them into a seamless automated system. We'll assess your current setup during onboarding and recommend the most cost-effective path forward.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">How long does setup take?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">Most individual automations are live within 3–7 business days. Bundles typically take 1–2 weeks from onboarding to launch. Simpler automations like missed call text-back or review requests can often go live within 24–48 hours.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">Can I start with one automation and add more later?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">Absolutely — that's how most clients start. Many begin with a quick-win, see immediate results, and then add more over time. All our automations are built to stack and work together as your needs grow.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">What kinds of businesses do you work with?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">Service-based small businesses — contractors, roofers, HVAC, dental, legal, real estate, gyms, salons, coaches, consultants, and more. If your business gets leads, books appointments, or sends invoices, we can automate it.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">What's included in the monthly fee?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">The monthly retainer covers hosting and maintaining your system, ongoing monitoring, updates as your business needs change, and priority support. You're paying for a system that stays maintained and keeps improving — not just a one-time build.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <h2 class="cta-h">Delete<br><em>manual labor.</em></h2>
+      <p class="cta-p">Let's get the robots working for you so you can enjoy your business more.</p>
+      <div class="cta-btns">
+        <a href="mailto:hello@delicsolutions.com?subject=Strategy Call" class="btn-cta-s">Book a Free Strategy Call</a>
+        <a href="#solutions" class="btn-cta-o">Our Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img src="images/logo.png" alt="Delic Solutions" class="ft-logo"/>
+        <p class="ft-tagline">More, better, faster tech<br>solutions for small business.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#solutions">Get Customers</a></li>
+          <li><a href="#solutions">Close Customers</a></li>
+          <li><a href="#solutions">Run the Business</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:hello@delicsolutions.com">Send Email</a></li>
+          <li><a href="#cta">Book a Call</a></li>
+          <li><a href="mailto:hello@delicsolutions.com?subject=Quote">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--bd);margin-bottom:1.75rem;"></div>
+    <div class="ft-bot">
+      <span>© 2025 Delic Solutions. All rights reserved.</span>
+      <span>More. Better. Faster.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* THEME */
+const html=document.documentElement,tog=document.getElementById('tog');
+let dark=true;
+tog.addEventListener('click',()=>{dark=!dark;html.setAttribute('data-theme',dark?'dark':'light');tog.textContent=dark?'☀':'☾';});
+
+/* MOBILE MENU */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob');
+hbg.addEventListener('click',()=>mob.classList.toggle('open'));
+function cm(){mob.classList.remove('open');}
+
+/* PARALLAX */
+const pg=document.getElementById('pghost');
+window.addEventListener('scroll',()=>{if(pg)pg.style.transform=`translate(-50%,calc(-50% + ${window.scrollY*.22}px))`;},{passive:true});
+
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* PROJECT HORIZONTAL SCROLL */
+const projOuter=document.getElementById('projOuter'),projTrack=document.getElementById('projTrack');
+function onProjScroll(){
+  if(!projOuter||!projTrack)return;
+  const r=projOuter.getBoundingClientRect(),h=projOuter.offsetHeight-window.innerHeight;
+  if(h<=0)return;
+  const p=Math.max(0,Math.min(1,-r.top/h));
+  const wrapW=projTrack.parentElement.offsetWidth;
+  projTrack.style.transform=`translateX(${-p*(projTrack.scrollWidth-wrapW)}px)`;
+}
+window.addEventListener('scroll',onProjScroll,{passive:true});
+
+/* WORD GRID */
+(function(){
+  const grid=document.getElementById('wgGrid');
+  if(!grid)return;
+
+  const map={
+    GET:['MORE','LEADS'],MORE:['BETTER','FASTER'],LEADS:['DEALS','TECH'],
+    CLOSE:['BETTER','DEALS'],BETTER:['FASTER','TECH'],DEALS:['BETTER','MORE'],
+    RUN:['FASTER','TECH'],FASTER:['BETTER','MORE'],TECH:['BETTER','GET']
+  };
+
+  const GLITCH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!%&';
+  const CASH='$€£¥₿¢$€£¥';
+  const scrambleTimers=new Map();
+
+  function startScramble(el){
+    stopScramble(el);
+    const orig=el.dataset.orig||el.textContent;
+    el.dataset.orig=orig;
+    let f=0;
+    const id=setInterval(()=>{
+      el.textContent=orig.split('').map(c=>GLITCH[Math.floor(Math.random()*GLITCH.length)]).join('');
+      if(++f>=8){clearInterval(id);el.textContent=orig;scrambleTimers.delete(el);}
+    },18);
+    scrambleTimers.set(el,{id,orig});
+  }
+
+  function stopScramble(el){
+    const t=scrambleTimers.get(el);
+    if(t){clearInterval(t.id);el.textContent=t.orig;scrambleTimers.delete(el);}
+  }
+
+  function startCashScramble(el){
+    stopScramble(el);
+    const orig=el.dataset.orig||el.textContent;
+    el.dataset.orig=orig;
+    let f=0;
+    const id=setInterval(()=>{
+      el.textContent=orig.split('').map(()=>CASH[Math.floor(Math.random()*CASH.length)]).join('');
+      if(++f>=7){clearInterval(id);el.textContent=orig;scrambleTimers.delete(el);}
+    },22);
+    scrambleTimers.set(el,{id,orig});
+    el.classList.remove('fx-register');void el.offsetWidth;el.classList.add('fx-register');
+  }
+
+  function applyFx(el,word,on){
+    if(!on){
+      stopScramble(el);
+      el.style.transform='';el.style.filter='';el.style.fontWeight='';
+      el.style.letterSpacing='';el.style.fontFamily='';
+      el.classList.remove('fx-run','fx-glow','fx-close','fx-register','fx-grab');
+      return;
+    }
+    if(word==='MORE'){el.style.transform='scaleX(1.22) scaleY(1.06)';}
+    else if(word==='FASTER'){el.style.transform='skewX(-18deg) translateX(5px)';el.style.filter='blur(0.8px)';}
+    else if(word==='TECH'){startScramble(el);}
+    else if(word==='BETTER'){el.style.fontFamily="'Georgia','Times New Roman',serif";}
+    else if(word==='RUN'){el.classList.add('fx-run');}
+    else if(word==='CLOSE'){el.classList.remove('fx-close');void el.offsetWidth;el.classList.add('fx-close');}
+    else if(word==='GET'){el.classList.remove('fx-grab');void el.offsetWidth;el.classList.add('fx-grab');}
+    else if(word==='LEADS'){el.classList.add('fx-glow');}
+    else if(word==='DEALS'){startCashScramble(el);}
+  }
+
+  const cells=[...grid.querySelectorAll('.wg-cell')];
+  function clearAll(){
+    cells.forEach(c=>{const el=c.querySelector('.wg-word');el.style.opacity='1';applyFx(el,c.dataset.word,false);});
+  }
+  function activate(cell){
+    const word=cell.dataset.word,targets=map[word]||[],active=new Set([word,...targets]);
+    cells.forEach(c=>{
+      const el=c.querySelector('.wg-word'),w=c.dataset.word,on=active.has(w);
+      el.style.opacity=on?'1':'0.1';
+      applyFx(el,w,on);
+    });
+  }
+
+  let touched=null;
+  cells.forEach(cell=>{
+    cell.addEventListener('mouseenter',()=>activate(cell));
+    cell.addEventListener('mouseleave',clearAll);
+    cell.addEventListener('touchstart',e=>{
+      e.preventDefault();
+      if(touched===cell){clearAll();touched=null;}else{activate(cell);touched=cell;}
+    },{passive:false});
+  });
+})();
+
+/* FAQ */
+function faq(btn){
+  const it=btn.closest('.faq-item'),open=it.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)it.classList.add('open');
+}
+
+/* CURSOR */
+const cur2=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur2.style.left=mx-4.5+'px';cur2.style.top=my-4.5+'px';});
+(function a(){rx+=(mx-rx-17)*.11;ry+=(my-ry-17)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.scard,.bun-card,.proj-slide,.test-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur2.style.transform='scale(2.5)';ring.style.transform='scale(1.6)';ring.style.opacity='.75';});
+  el.addEventListener('mouseleave',()=>{cur2.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.opacity='.45';});
+});
+
+</script>
+</body>
+</html>
