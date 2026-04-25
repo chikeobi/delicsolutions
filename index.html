@@ -4,6 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Delic Solutions — More. Better. Faster.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Urbanist:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -109,8 +111,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 .hero-body{position:relative;z-index:1;padding:5rem 2.5rem 3.5rem;max-width:1120px;margin:0 auto;width:100%;}
 @media(max-width:700px){.hero-body{padding:4rem 1.5rem 2.5rem;}}
 .hero-eyebrow{display:flex;align-items:center;justify-content:center;width:fit-content;text-align:center;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 auto 1.75rem;opacity:0;animation:fup .8s .2s forwards;padding:8px 14px;border:1px solid var(--bdh);border-radius:999px;background:var(--bg2);}
-.hero-copy{max-width:760px;margin:0 auto 2rem;opacity:0;animation:fup .9s .35s forwards;text-align:center;}
-.hero-h{font-family:var(--ff-d);font-size:clamp(56px,8vw,96px);line-height:.92;letter-spacing:-.05em;}
+.hero-copy{max-width:1000px;margin:0 auto 2rem;opacity:0;animation:fup .9s .35s forwards;text-align:center;}
+.hero-h{font-family:var(--ff-d);font-size:clamp(56px,8vw,96px);line-height:.92;letter-spacing:-.05em;white-space:nowrap;}
+@media(max-width:700px){.hero-h{white-space:normal;}}
 .hero-h em{font-style:normal;color:var(--bg);-webkit-text-stroke:2px var(--t1);}
 .hero-sub{font-size:17px;color:var(--t2);line-height:1.65;max-width:620px;margin:1.4rem auto 0;}
 
@@ -138,7 +141,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 .btn-o{padding:16px 34px;border:1px solid var(--bdh);color:var(--t1);border-radius:var(--r-sm);font-size:15px;font-weight:700;transition:all .2s;white-space:nowrap;}
 .btn-o:hover{border-color:var(--t1);transform:translateY(-2px);}
 /* ─── ABOUT ───────────────────────────────────────── */
-#about{min-height:100vh;padding:7rem 0 5rem;border-bottom:1px solid var(--bd);display:flex;flex-direction:column;justify-content:flex-start;padding-top:7rem;}
+#about{min-height:auto;padding:3rem 0 5rem;border-bottom:1px solid var(--bd);display:flex;flex-direction:column;justify-content:flex-start;}
 #about>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;}
 .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;overflow:hidden;}
 .about-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;}
@@ -159,14 +162,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 #solutions{padding:0;}
 .sol-title-wrap{padding-top:5rem;padding-bottom:0;}
 .sol-big-title{font-family:var(--ff-d);font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.02;color:var(--t1);}
-.sol-group{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:5rem 0;}
+.sol-group{min-height:auto;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:1.5rem 0;}
 .sol-group>.wrap{display:grid;grid-template-rows:auto auto;}
 .sol-card{border:1px solid var(--bd);overflow:hidden;}
-.sol-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:.85rem;padding:1rem 1.25rem 1.25rem;background:none;border:none;border-radius:0;overflow:visible;}
+.sol-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:.4rem;padding:1rem 1.25rem 1.25rem;background:none;border:none;border-radius:0;overflow:visible;}
 .scard{background:var(--cbg);padding:1.75rem 1.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;position:relative;border:none;border-radius:var(--r-md);height:100%;min-height:100%;}
 .scard-left{flex:1;min-width:0;}
-.scard-top{display:grid;grid-template-rows:28px auto;align-content:start;gap:.5rem;margin-bottom:.7rem;min-height:74px;}
-.scard-name{font-size:19px;font-weight:700;color:var(--t1);letter-spacing:-.02em;grid-row:2;align-self:start;}
+.scard-top{display:block;margin-bottom:.7rem;}
+.scard-name{font-size:19px;font-weight:700;color:var(--t1);letter-spacing:-.02em;display:block;}
 .scard-desc{font-size:16px;color:var(--t2);line-height:1.65;}
 .scard-price{display:grid;grid-template-columns:1fr 1fr;align-items:center;flex-shrink:0;padding-top:1rem;padding-bottom:1rem;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);min-width:0;gap:0;width:100%;margin-top:auto;position:relative;}
 .scard-price::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1px;height:72px;background:var(--bd);}
@@ -238,14 +241,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 .test-h{font-family:var(--ff-d);font-size:clamp(32px,3.8vw,50px);letter-spacing:-.04em;line-height:1.02;margin-bottom:.6rem;}
 .test-sub{font-size:15px;color:var(--t2);margin-bottom:2.5rem;}
 .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
-.test-card{padding:1.75rem;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);transition:border-color .3s,transform .3s var(--ease);}
+.test-card{padding:1.75rem;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r-lg);transition:border-color .3s,transform .3s var(--ease);display:flex;flex-direction:column;height:100%;}
 .test-card:hover{border-color:var(--bdh);transform:translateY(-3px);}
 .stars{color:var(--accent);font-size:13px;margin-bottom:.75rem;letter-spacing:2px;}
-.test-q{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:1rem;font-style:normal;}
-.test-author{display:flex;align-items:center;gap:9px;}
-.test-av{width:34px;height:34px;border-radius:50%;background:var(--bg3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:var(--ff-d);font-size:13px;color:var(--t2);flex-shrink:0;}
-.test-name{font-size:12px;font-weight:600;}
-.test-biz{font-size:11px;color:var(--t3);}
+.test-q{font-size:17px;color:var(--t1);line-height:1.75;margin-bottom:1.25rem;font-style:normal;letter-spacing:-.01em;}
+.test-author{display:flex;align-items:center;gap:9px;margin-top:auto;}
+.test-av{width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);display:block;object-fit:cover;object-position:center;flex-shrink:0;background:var(--bg3);}
+.test-name{font-size:13px;font-weight:600;}
+.test-biz{font-size:12px;color:var(--t3);}
 
 /* ─── FAQ ─────────────────────────────────────────── */
 #faq{padding:5rem 0;border-top:1px solid var(--bd);}
@@ -259,7 +262,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 .faq-ico{width:26px;height:26px;border:1px solid var(--bd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all .3s;color:var(--t2);}
 .faq-item.open .faq-ico{transform:rotate(45deg);border-color:var(--accent);color:var(--accent);}
 .faq-ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);}
-.faq-item.open .faq-ans{max-height:300px;}
+.faq-item.open .faq-ans{max-height:520px;}
 .faq-ans-inner{padding-bottom:1.5rem;font-size:17px;color:var(--t2);line-height:1.75;}
 
 /* ─── CTA ─────────────────────────────────────────── */
@@ -267,7 +270,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backd
 .cta-inner{position:relative;z-index:1;}
 .cta-lbl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;}
 .cta-h{font-family:var(--ff-d);font-size:clamp(44px,6.3vw,78px);line-height:.96;letter-spacing:-.05em;margin-bottom:1.25rem;}
-.cta-h em{font-style:normal;color:var(--t1);}
+.cta-h em{font-style:normal;color:var(--bg);-webkit-text-stroke:2px var(--t1);}
 .cta-p{font-size:15px;color:var(--t2);margin-bottom:2.5rem;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7;}
 .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 .btn-cta-s{padding:15px 34px;background:var(--accent);color:var(--bg);border-radius:var(--r-sm);font-size:14px;font-weight:700;transition:all .2s;}
@@ -372,8 +375,8 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
 <section id="hero">
   <div class="hero-body">
     <div class="hero-copy">
-      <h1 class="hero-h">More business,<br><em>Less busyness.</em></h1>
-      <p class="hero-sub">Done-for-you AI automations for small businesses that capture leads, follow up fast, and keep operations moving without adding more admin to your day.</p>
+      <h1 class="hero-h">Automate <em>busyness.</em></h1>
+      <p class="hero-sub">Get AI solutions that help your business grow more, better, faster.</p>
     </div>
 
     <div class="hero-bot">
@@ -390,8 +393,9 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
   <div class="wrap">
     <div class="about-cols">
       <div class="about-text reveal">
-        <h2 class="about-h">We free founders<br>from busywork.</h2>
-        <p class="about-p">AI can remove the mind-numbing, soul-sucking but necessary busy work from your business and replace it with automations that cost you less than you're spending now and give you more joy and freedom. It's a No br<em>AI</em>ner.</p>
+        <h2 class="about-h">We free businesses<br>from busywork.</h2>
+        <p class="about-p">We use AI to remove the mind-numbing, soul-sucking but necessary busywork from your business and replace it with automations that cost you much less time and money than you're spending. It's a No br<em>AI</em>ner.</p>
+        <a href="mailto:hello@delicsolutions.com?subject=Consultation" class="btn-n btn-n-s" style="margin-top: 0.5rem; display: inline-block;">Book a consultation</a>
       </div>
       <div class="about-grid-col reveal">
         <div class="wg-wrap">
@@ -424,28 +428,28 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
       <div class="sol-card">
       <div class="sec-intro reveal">
         <div class="sec-meta">
-          <h2 class="sec-title">Get Customers</h2>
+          <h2 class="sec-title">Get <em>More</em> Customers</h2>
           <p class="sec-tag">Fill your pipeline automatically with people ready to buy.</p>
         </div>
       </div>
       <div class="sol-stack reveal">
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">AI lead capture + qualification</span></div>
+            <div class="scard-top"><span class="scard-name">AI Lead Capture</span></div>
             <p class="scard-desc">Captures every inbound lead from your website, ads, and forms — instantly scores and filters them. Serious buyers get an immediate response; time-wasters never reach your inbox.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$997</span><span class="psetup-label">setup</span></span><span class="pmo">$297<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">AI chat that converts visitors</span></div>
+            <div class="scard-top"><span class="scard-name">AI Chat</span></div>
             <p class="scard-desc">A trained AI agent on your website answers questions, handles objections, and captures contact details 24/7. Turns browsers into booked leads while you sleep.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$1,500</span><span class="psetup-label">setup</span></span><span class="pmo">$397<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Review + reputation automation</span></div>
+            <div class="scard-top"><span class="scard-name">Auto Review + Rep</span></div>
             <p class="scard-desc">Sends review requests to happy customers at the right moment. Unhappy customers get routed privately before reaching public platforms. Builds your reputation on autopilot.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$397</span><span class="psetup-label">setup</span></span><span class="pmo">$147<span class="pmo-l">/mo</span></span></div>
@@ -461,28 +465,28 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
       <div class="sol-card">
       <div class="sec-intro reveal">
         <div class="sec-meta">
-          <h2 class="sec-title">Close Customers</h2>
+          <h2 class="sec-title">Close <em>Better</em> Deals</h2>
           <p class="sec-tag">Respond faster, follow up consistently, convert more.</p>
         </div>
       </div>
       <div class="sol-stack reveal">
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Instant lead response system</span></div>
+            <div class="scard-top"><span class="scard-name">Instant Lead Response</span></div>
             <p class="scard-desc">The moment a lead comes in, they get a personalised response — text, email, or both. Being first to reply is the biggest factor in conversion. This system ensures you never lose that race.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$497</span><span class="psetup-label">setup</span></span><span class="pmo">$197<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Automated follow-up sequences (text + email)</span></div>
+            <div class="scard-top"><span class="scard-name">Auto Text + Email</span></div>
             <p class="scard-desc">Multi-step follow-up campaigns run automatically when leads go quiet. Persistent but never pushy — no lead slips through because someone forgot to follow up.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$497</span><span class="psetup-label">setup</span></span><span class="pmo">$197<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Appointment booking automation</span></div>
+            <div class="scard-top"><span class="scard-name">Appointment Booking AI</span></div>
             <p class="scard-desc">Leads self-book into your calendar without back-and-forth. Confirmations and reminders go out automatically. Fewer no-shows, zero manual scheduling.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$397</span><span class="psetup-label">setup</span></span><span class="pmo">$147<span class="pmo-l">/mo</span></span></div>
@@ -498,28 +502,28 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
       <div class="sol-card">
       <div class="sec-intro reveal">
         <div class="sec-meta">
-          <h2 class="sec-title">Run the Business</h2>
+          <h2 class="sec-title">Run <em>Faster</em> Business</h2>
           <p class="sec-tag">Eliminate the busywork keeping you stuck in admin.</p>
         </div>
       </div>
       <div class="sol-stack reveal">
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">CRM + pipeline automation</span></div>
+            <div class="scard-top"><span class="scard-name">CRM + Pipeline Automation</span></div>
             <p class="scard-desc">Contacts move through your pipeline automatically based on their actions — booked, gone quiet, paid. Tags, tasks, and notifications fire without anyone touching it. Your pipeline stays clean on its own.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$750</span><span class="psetup-label">setup</span></span><span class="pmo">$247<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Invoicing + payment reminders</span></div>
+            <div class="scard-top"><span class="scard-name">Auto Invoice + Payment</span></div>
             <p class="scard-desc">Invoices go out the moment a job is done. Unpaid invoices trigger an escalating reminder sequence at 3, 7, and 14 days. Chases clients so you don't have to.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$297</span><span class="psetup-label">setup</span></span><span class="pmo">$97<span class="pmo-l">/mo</span></span></div>
         </div>
         <div class="scard">
           <div class="scard-left">
-            <div class="scard-top"><span class="scard-name">Internal workflows + AI agents</span></div>
+            <div class="scard-top"><span class="scard-name">Workflows AI Agents</span></div>
             <p class="scard-desc">Automates the internal tasks that drain your team — client onboarding, job assignments, status updates, escalations. AI agents handle the decisions so the system adapts in real time.</p>
           </div>
           <div class="scard-price"><span class="psetup"><span class="psetup-amt">$997</span><span class="psetup-label">setup</span></span><span class="pmo">$297<span class="pmo-l">/mo</span></span></div>
@@ -535,7 +539,7 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
 <section id="bundles">
   <div class="wrap">
     <div class="reveal">
-      <h2 class="bun-h">The fastest way to get started.</h2>
+      <h2 class="bun-h">Bundle and Save</h2>
       <p class="bun-sub">Pick a bundle, we build it. Most clients see results in the first week.</p>
     </div>
     <div class="bun-grid">
@@ -545,8 +549,8 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
         <p class="bun-tag">Three fast setups with visible results in week one. Perfect first engagement for any service business.</p>
         <ul class="bun-list">
           <li>Missed call text-back</li>
-          <li>Appointment booking system</li>
-          <li>Review + reputation automation</li>
+          <li>Appointment Booking AI</li>
+          <li>Auto Review + Rep</li>
           <li>Confirmation + reminder sequences</li>
         </ul>
         <div class="bun-pricing">
@@ -561,10 +565,10 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
         <h3 class="bun-name">Full Sales Machine</h3>
         <p class="bun-tag">The complete front-end system for filling and closing your pipeline — running 24/7 without you.</p>
         <ul class="bun-list">
-          <li>AI lead capture + qualification</li>
-          <li>AI chat that converts visitors</li>
-          <li>Automated follow-up sequences</li>
-          <li>CRM + pipeline automation</li>
+          <li>AI Lead Capture</li>
+          <li>AI Chat</li>
+          <li>Auto Text + Email</li>
+          <li>CRM + Pipeline Automation</li>
         </ul>
         <div class="bun-pricing">
           <span class="bmo">$1,038<span class="bmo-l">/mo</span></span>
@@ -692,7 +696,7 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
         <div class="stars">★★★★★</div>
         <p class="test-q">"We went from manually chasing every lead to having a system that follows up automatically. We're booking more appointments than ever and I'm not doing a thing differently."</p>
         <div class="test-author">
-          <div class="test-av">JM</div>
+          <img class="test-av" src="https://i.pravatar.cc/96?img=12" alt="Portrait of Jamie M." loading="lazy"/>
           <div><p class="test-name">Jamie M.</p><p class="test-biz">HVAC Owner</p></div>
         </div>
       </div>
@@ -700,7 +704,7 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
         <div class="stars">★★★★★</div>
         <p class="test-q">"The review automation alone was worth it. We went from 12 Google reviews to over 80 in three months. Clients mention our reviews before they even call."</p>
         <div class="test-author">
-          <div class="test-av">SR</div>
+          <img class="test-av" src="https://i.pravatar.cc/96?img=32" alt="Portrait of Sara R." loading="lazy"/>
           <div><p class="test-name">Sara R.</p><p class="test-biz">Dental Practice Manager</p></div>
         </div>
       </div>
@@ -708,7 +712,7 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
         <div class="stars">★★★★★</div>
         <p class="test-q">"The intake automation has saved us hours every week. Clients get answers fast and we only talk to the serious ones. Worth every cent."</p>
         <div class="test-author">
-          <div class="test-av">DK</div>
+          <img class="test-av" src="https://i.pravatar.cc/96?img=59" alt="Portrait of David K." loading="lazy"/>
           <div><p class="test-name">David K.</p><p class="test-biz">Attorney</p></div>
         </div>
       </div>
@@ -724,28 +728,32 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
     </div>
     <div class="reveal">
       <div class="faq-item">
-        <button class="faq-btn" onclick="faq(this)">Do I need any technical knowledge?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">None at all. We build, configure, and test everything for you. Once it's live, the systems run on their own. You'll get a simple walkthrough, but there's nothing technical to manage day-to-day.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-btn" onclick="faq(this)">What software or tools do I need to have already?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">In most cases, very little. We work with the tools you already use and integrate them into a seamless automated system. We'll assess your current setup during onboarding and recommend the most cost-effective path forward.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-btn" onclick="faq(this)">How long does setup take?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">Most individual automations are live within 3–7 business days. Bundles typically take 1–2 weeks from onboarding to launch. Simpler automations like missed call text-back or review requests can often go live within 24–48 hours.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-btn" onclick="faq(this)">Can I start with one automation and add more later?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">Absolutely — that's how most clients start. Many begin with a quick-win, see immediate results, and then add more over time. All our automations are built to stack and work together as your needs grow.</div></div>
-      </div>
-      <div class="faq-item">
         <button class="faq-btn" onclick="faq(this)">What kinds of businesses do you work with?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">Service-based small businesses — contractors, roofers, HVAC, dental, legal, real estate, gyms, salons, coaches, consultants, and more. If your business gets leads, books appointments, or sends invoices, we can automate it.</div></div>
+        <div class="faq-ans"><div class="faq-ans-inner">We work with service-based small businesses. The page specifically calls out niches like roofing, dental, legal, and HVAC, but the fit is broader than that. If your business gets leads, books appointments, follows up with prospects, or sends invoices, these automations can usually help.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">How does this work with the tools I already use?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">We work with the tools you already have whenever possible. During onboarding, we review your current setup, connect the pieces that matter, and recommend the simplest path forward. The goal is a seamless automated system, not making you replace everything.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-btn" onclick="faq(this)">What's included in the monthly fee?<span class="faq-ico">+</span></button>
-        <div class="faq-ans"><div class="faq-ans-inner">The monthly retainer covers hosting and maintaining your system, ongoing monitoring, updates as your business needs change, and priority support. You're paying for a system that stays maintained and keeps improving — not just a one-time build.</div></div>
+        <div class="faq-ans"><div class="faq-ans-inner">The monthly fee covers the ongoing side of the system: maintenance, monitoring, updates as your business changes, and support. If something breaks or a workflow needs to change, that is part of the service. You are not just paying for a one-time build. You are paying for a system that stays live, usable, and improving over time.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">How long does setup take, and what does the process look like?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">It starts with onboarding and a review of the tools and workflows you already use. From there, we build, configure, and test the automation, then launch it and give you a simple walkthrough. Most individual automations are live in 3 to 7 business days, bundles usually take 1 to 2 weeks, and simpler setups can often go live in 24 to 48 hours. Most clients see results in the first week.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">What kind of results should I expect?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">That depends on which system you start with, but the page points to a few common outcomes: more booked appointments, faster follow-up, more reviews, fewer no-shows, and hours saved on admin. The bundle section also says most clients see results in the first week, especially with quick-win automations.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">How much involvement do I need after it’s running?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">Very little. We build, configure, and test everything for you, and once it is live the systems are designed to run on their own. You will get a simple walkthrough, but there should not be much technical day-to-day management on your side. The goal is to remove repetitive work like follow-up, reminders, booking, invoicing, and internal updates so your team can focus on work that actually needs a person.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="faq(this)">Can I start with one automation and add more later?<span class="faq-ico">+</span></button>
+        <div class="faq-ans"><div class="faq-ans-inner">Yes. That is one of the easiest ways to start. Many clients begin with a quick win, see the impact, and then add more systems over time. The automations are built to stack together as your business grows.</div></div>
       </div>
     </div>
   </div>
@@ -755,7 +763,7 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
 <section id="cta">
   <div class="wrap">
     <div class="cta-inner reveal">
-      <h2 class="cta-h">Delete<br><em>manual labor.</em></h2>
+      <h2 class="cta-h">More business,<br><em>Less busyness.</em></h2>
       <p class="cta-p">Let's get the robots working for you so you can enjoy your business more.</p>
       <div class="cta-btns">
         <a href="mailto:hello@delicsolutions.com?subject=Strategy Call" class="btn-cta-s">Book a Free Strategy Call</a>
@@ -777,9 +785,9 @@ footer{padding:3.5rem 0 2rem;border-top:1px solid var(--bd);}
       <div class="ft-col">
         <h4>Solutions</h4>
         <ul>
-          <li><a href="#solutions">Get Customers</a></li>
-          <li><a href="#solutions">Close Customers</a></li>
-          <li><a href="#solutions">Run the Business</a></li>
+          <li><a href="#solutions">Get <em>More</em> Customers</a></li>
+          <li><a href="#solutions">Close <em>Better</em> Deals</a></li>
+          <li><a href="#solutions">Run <em>Faster</em> Business</a></li>
         </ul>
       </div>
       <div class="ft-col">

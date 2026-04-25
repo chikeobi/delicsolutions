@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delic Solutions | Tech for Business Growth</title>
+    <meta
+      name="description"
+      content="Delic Solutions helps small businesses beat Silent Tech Failure with clear audits, websites, paid ads, and automation."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --cursor-x: 50vw;
+        --cursor-y: 30vh;
+        --cursor-swirl-x: 54vw;
+        --cursor-swirl-y: 34vh;
+        --bg: #07111f;
+        --bg-soft: #0c1a2d;
+        --panel: rgba(255, 255, 255, 0.04);
+        --panel-strong: rgba(255, 255, 255, 0.08);
+        --text: #f7f1e8;
+        --muted: rgba(247, 241, 232, 0.78);
+        --line: rgba(247, 241, 232, 0.16);
+        --accent: #c8f069;
+        --accent-text: #08111b;
+        --card-light: #f4efe7;
+        --card-light-text: #111418;
+        --container: min(1080px, calc(100vw - 96px));
+        --faq-container: min(860px, calc(100vw - 96px));
+        --section-space: clamp(72px, 10vw, 156px);
+        --radius-xl: 34px;
+        --radius-lg: 28px;
+        --radius-button: 16px;
+        --radius-pill: 999px;
+        --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --hero-size: clamp(4rem, 10vw, 11rem);
+        --title-size: clamp(2.2rem, 5.8vw, 6rem);
+        --copy-size: clamp(1rem, 1.35vw, 1.15rem);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at 14% 16%, rgba(68, 72, 182, 0.56), transparent 36%),
+          radial-gradient(circle at 82% 12%, rgba(232, 132, 104, 0.28), transparent 32%),
+          radial-gradient(circle at 76% 42%, rgba(212, 118, 88, 0.18), transparent 42%),
+          linear-gradient(180deg, #261f63 0%, #201d49 36%, #13182a 100%);
+        color: var(--text);
+        font-family: var(--font);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        text-transform: uppercase;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.018)),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.018) 0,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+          );
+        mix-blend-mode: soft-light;
+        opacity: 0.18;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            760px circle at var(--cursor-x) var(--cursor-y),
+            rgba(248, 194, 166, 0.08) 0,
+            rgba(236, 174, 146, 0.065) 22%,
+            rgba(154, 112, 162, 0.04) 56%,
+            transparent 80%
+          ),
+          radial-gradient(
+            210px circle at var(--cursor-swirl-x) var(--cursor-swirl-y),
+            rgba(255, 214, 190, 0.055) 0,
+            rgba(240, 168, 140, 0.035) 42%,
+            transparent 76%
+          );
+        mix-blend-mode: screen;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      svg {
+        display: block;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 16px;
+        z-index: 80;
+        padding: 10px 16px;
+        border-radius: var(--radius-button);
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .scroll-to-top {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .hero-copy {
+        text-transform: uppercase;
+        text-align: left;
+        max-width: none !important;
+        width: 100%;
+      }
+
+      .container {
+        width: min(100%, var(--container));
+        margin: 0 auto;
+      }
+
+      #faq .container {
+        width: min(100%, var(--faq-container));
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding: 12px 0 4px 0;
+        backdrop-filter: blur(20px);
+      }
+
+      .nav {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .pill,
+      .nav-link,
+      .menu-link,
+      .menu-button,
+      .cta-pill,
+      .ghost-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border: 1.5px solid rgba(247, 241, 232, 0.88);
+        border-radius: var(--radius-button);
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        white-space: nowrap;
+        transition: transform 180ms ease, background-color 180ms ease, color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .pill:hover,
+      .nav-link:hover,
+      .menu-link:hover,
+      .menu-button:hover,
+      .cta-pill:hover,
+      .ghost-pill:hover {
+        transform: translateY(-1px);
+      }
+
+      .brand-mark-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 164px;
+      }
+
+      .brand-mark {
+        width: 100%;
+        height: 50px;
+        object-fit: contain;
+      }
+
+      .brand-wordmark {
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-link,
+      .menu-link,
+      .menu-button,
+      .ghost-pill {
+        border-color: transparent;
+        color: var(--text);
+      }
+
+      .see-our-solutions {
+        border-color: white;
+        color: white;
+      }
+
+      .problem-audit-btn {
+        border-color: white;
+        color: white;
+      }
+
+      .cta-pill {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        width: 56px;
+        min-width: 56px;
+        min-height: 56px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        justify-content: flex-end;
+      }
+
+      .nav-toggle-bars {
+        display: grid;
+        gap: 7px;
+      }
+
+      .nav-toggle-bars span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        border-radius: 999px;
+        background: #ffffff;
+      }
+
+      .nav-panel {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: rgba(8, 15, 28, 0.94);
+        backdrop-filter: blur(24px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .nav-panel.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .menu-link,
+      .menu-button {
+        width: 100%;
+      }
+
+      .site-main {
+        padding-bottom: 40px;
+      }
+
+      .page-section {
+        padding: var(--section-space) 0 0;
+        scroll-margin-top: 104px;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding-top: clamp(56px, 7vw, 96px);
+      }
+
+      .hero-shell {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        min-height: calc(100vh - 320px);
+        gap: 28px;
+      }
+
+      .hero-top {
+        display: grid;
+        gap: 4px;
+        justify-items: start;
+        text-align: left;
+        width: 100%;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent);
+        font-size: clamp(1.02rem, 1.18vw, 1.32rem);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+      }
+
+      .display,
+      .section-title,
+      .step-number,
+      .kicker-title,
+      .service-headline,
+      .contact-display {
+        margin: 0;
+        font-weight: 500;
+        letter-spacing: -0.075em;
+        line-height: 0.9;
+        text-transform: uppercase;
+      }
+
+      .display {
+        font-size: clamp(3.5rem, 6vw, 7.8rem);
+        line-height: 0.91;
+      }
+
+      .hero-bottom,
+      .cta-band,
+      .about-layout,
+      .contact-layout,
+      .footer-grid {
+        display: grid;
+        gap: 24px;
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-bottom {
+        width: 100%;
+        gap: 36px;
+        justify-items: start;
+        align-items: start;
+        text-align: left;
+      }
+
+      .lede,
+      .copy,
+      .microcopy,
+      .timeline,
+      .footer-copy {
+        margin: 0;
+        max-width: 56ch;
+        color: var(--muted);
+        font-size: var(--copy-size);
+        line-height: 1.45;
+        letter-spacing: -0.025em;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .hero-actions .cta-pill,
+      .hero-actions .ghost-pill {
+        min-height: 60px;
+        width: 280px;
+        flex: 0 0 280px;
+        padding: 0 28px;
+        font-size: 1.05rem;
+      }
+
+      .hero-headline {
+        display: grid;
+        justify-items: start;
+        gap: 0.08em;
+        width: 100%;
+      }
+
+      .display-line {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .hero-line-rotating {
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 0.14em;
+      }
+
+      .hero-rotator {
+        display: inline-flex;
+        align-items: flex-end;
+        height: 1.04em;
+        width: auto;
+        min-width: 0;
+        overflow: visible;
+        margin-left: 0.04em;
+      }
+
+      .hero-rotator-window {
+        display: block;
+        height: 1.04em;
+        overflow: hidden;
+      }
+
+      .hero-rotator-track {
+        display: flex;
+        flex-direction: column;
+        transform: translateY(0);
+        transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+
+      .hero-word {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        height: 1.04em;
+        white-space: nowrap;
+        padding-right: 0.08em;
+        color: var(--accent);
+      }
+
+      .hero-copy {
+        max-width: 34ch;
+        padding-top: 10px;
+        font-size: clamp(1.06rem, 1.26vw, 1.22rem);
+        line-height: 1.5;
+      }
+
+      @media (max-width: 900px) {
+        .display {
+          font-size: clamp(2.9rem, 11vw, 5rem);
+          line-height: 0.9;
+        }
+
+        .display-line,
+        .hero-line-rotating {
+          white-space: normal;
+        }
+
+        .hero-line-rotating {
+          display: grid;
+          justify-items: start;
+          gap: 0;
+        }
+
+        .hero-rotator {
+          min-width: auto;
+        }
+
+        .hero-copy {
+          max-width: 32ch;
+        }
+
+        .hero-bottom {
+          width: 100%;
+          justify-items: start;
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-section {
+          padding-top: 48px;
+        }
+
+        .hero-shell {
+          min-height: calc(100vh - 132px);
+          gap: 22px;
+        }
+
+        .hero-actions {
+          flex-wrap: wrap;
+        }
+
+        .hero-actions .cta-pill,
+        .hero-actions .ghost-pill {
+          width: min(100%, 280px);
+          flex-basis: min(100%, 280px);
+        }
+
+        .eyebrow {
+          font-size: 0.82rem;
+        }
+
+        .display-line,
+        .hero-word {
+          white-space: normal;
+        }
+      }
+
+      .ghost-pill {
+        background: transparent;
+      }
+
+      .stat-grid,
+      .service-preview-grid,
+      .detail-grid,
+      .about-points,
+      .pricing-grid,
+      .footer-meta {
+        display: grid;
+        gap: 18px;
+      }
+
+      .line-frame,
+      .detail-panel,
+      .faq-item,
+      .contact-card,
+      .footer-panel {
+        border-top: 1px solid var(--line);
+      }
+
+      .stat-item,
+      .line-item,
+      .faq-item {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat-item strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.07em;
+      }
+
+      #truth-bar .line-frame {
+        border-top: 0;
+      }
+
+      #truth-bar .stat-grid {
+        gap: 40px;
+      }
+
+      #truth-bar .stat-item {
+        display: grid;
+        align-content: start;
+        gap: 0.6rem;
+        min-height: 0;
+        padding: 42px 24px;
+        border: 2px solid rgba(255, 255, 255, 0.72);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      #truth-bar .stat-item strong {
+        margin-bottom: 0;
+        font-size: clamp(1.1rem, 2.3vw, 2rem);
+      }
+
+      #truth-bar .stat-item span {
+        font-size: 0.92rem;
+        line-height: 1.3;
+      }
+
+      .stat-item span,
+      .line-item p,
+      .line-item span,
+      .detail-panel p,
+      .detail-panel li,
+      .faq-body p,
+      .contact-card p,
+      .footer-meta span,
+      .footer-meta a {
+        color: var(--muted);
+        line-height: 1.45;
+        letter-spacing: -0.025em;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 18px;
+        margin-bottom: 34px;
+      }
+
+      .section-title,
+      .service-headline,
+      .contact-display,
+      .kicker-title {
+        font-size: var(--title-size);
+      }
+
+      .solutions-title {
+        font-size: var(--title-size);
+        line-height: 1.1;
+      }
+
+      .problem-title {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .problem-checklist {
+        border-top: 0;
+      }
+
+      .problem-grid,
+      .service-overview-grid,
+      .service-detail-layout {
+        display: grid;
+        gap: 60px;
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .line-item {
+        display: grid;
+        gap: 8px;
+      }
+
+      .line-item h3,
+      .detail-panel h3,
+      .pricing-box h4,
+      .faq-trigger span,
+      .contact-card h3 {
+        margin: 0;
+        font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .line-item span {
+        font-size: 0.92rem;
+        text-transform: uppercase;
+      }
+
+      .service-preview {
+        display: grid;
+        gap: 14px;
+        padding: 0 0 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service-preview h3 {
+        margin: 0;
+        padding: 24px 0 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: clamp(1.3rem, 2.4vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .service-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        width: fit-content;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        border-radius: var(--radius-button);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+
+      .service-preview-grid {
+        gap: 44px;
+      }
+
+      .service-preview-grid.line-frame {
+        border-top: 0;
+      }
+
+      .projects-grid {
+        display: grid;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .project-column {
+        display: grid;
+        gap: 0;
+        align-content: start;
+        align-items: start;
+      }
+
+      .project-column-title {
+        margin: 0 0 18px;
+        font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
+      }
+
+      .project-list {
+        border-top: 2px solid rgba(255, 255, 255, 0.56);
+      }
+
+      .project-item {
+        padding: 18px 0;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.56);
+      }
+
+      .project-item a {
+        color: var(--text);
+        transition: font-weight 180ms ease, text-decoration-color 180ms ease;
+      }
+
+      .project-item a:hover {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .step-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .step-item {
+        display: grid;
+        gap: 8px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .step-number {
+        font-size: clamp(3.4rem, 7vw, 6rem);
+      }
+
+      .step-item h3 {
+        margin: 0;
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .cta-band {
+        padding: 28px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cta-band .contact-copy {
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .cta-band .hero-actions {
+        justify-content: center;
+      }
+
+      .detail-section + .detail-section {
+        margin-top: 38px;
+      }
+
+      .detail-panel {
+        display: grid;
+        gap: 18px;
+        padding-top: 24px;
+      }
+
+      .detail-panel ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .automation-list {
+        text-transform: uppercase;
+      }
+
+      .automation-pricing {
+        display: grid;
+        gap: 18px;
+        align-content: start;
+      }
+
+      .automation-pricing p {
+        text-transform: uppercase;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-box,
+      .qualification-box {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .pricing-label {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+
+      .pricing-box p,
+      .qualification-box p {
+        margin: 0;
+      }
+
+      .faq-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-item {
+        overflow: hidden;
+      }
+
+      .faq-trigger {
+        width: 100%;
+        padding: 24px 0;
+        background: transparent;
+        border: 0;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .faq-icon {
+        flex: 0 0 auto;
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--muted);
+        transition: transform 180ms ease;
+      }
+
+      .faq-trigger[aria-expanded="true"] .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      .faq-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 220ms ease;
+      }
+
+      .faq-body.is-open {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-body-inner {
+        overflow: hidden;
+      }
+
+      .faq-body p {
+        padding: 0 0 24px;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+        justify-items: center;
+      }
+
+      .contact-copy {
+        display: grid;
+        gap: 22px;
+        justify-items: center;
+        text-align: center;
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      .contact-card {
+        padding-top: 24px;
+        display: none;
+      }
+
+      .card-shell {
+        padding: 20px;
+        border-radius: 28px;
+        background: var(--card-light);
+        color: var(--card-light-text);
+      }
+
+      .card-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .card-block {
+        display: grid;
+        gap: 12px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(17, 20, 24, 0.14);
+      }
+
+      .card-block:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .card-label {
+        color: rgba(17, 20, 24, 0.58);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 3.2vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.07em;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .contact-detail-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .contact-detail {
+        display: grid;
+        gap: 4px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(17, 20, 24, 0.14);
+      }
+
+      .contact-detail strong {
+        font-size: 0.94rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+
+      .footer {
+        padding: 28px 0 36px;
+      }
+
+      .footer-panel {
+        padding-top: 24px;
+      }
+
+      .footer-grid {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
+        justify-items: start;
+        align-items: end;
+      }
+
+      .footer-brand {
+        display: grid;
+        gap: 18px;
+        justify-items: start;
+      }
+
+      .footer-brand .brand-mark-wrap {
+        width: 112px;
+      }
+
+      .footer-copy {
+        margin: 0;
+        max-width: none;
+        white-space: nowrap;
+        font-size: 0.82rem;
+        letter-spacing: -0.01em;
+      }
+
+      .footer-meta {
+        display: grid;
+        gap: 10px;
+        margin-left: auto;
+        justify-items: start;
+        text-align: left;
+        font-size: 0.78rem;
+        letter-spacing: -0.01em;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 420ms ease, transform 420ms ease;
+      }
+
+      .fade-in.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 900px) {
+        .nav-links {
+          display: flex;
+        }
+
+        .nav-toggle,
+        .nav-panel {
+          display: none;
+        }
+
+        .cta-band {
+          grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+          justify-items: start;
+          align-items: center;
+          text-align: left;
+        }
+
+        .footer-grid {
+          grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+          justify-items: start;
+          align-items: start;
+          text-align: left;
+        }
+
+        .footer-grid {
+          width: 100%;
+          grid-template-columns: minmax(0, 1fr) auto;
+          column-gap: 40px;
+          align-items: end;
+        }
+
+        .footer-meta {
+          justify-self: end;
+          justify-items: end;
+          align-self: end;
+          text-align: right;
+        }
+
+        .hero-bottom {
+          grid-template-columns: 1fr;
+        }
+
+        .problem-grid,
+        .service-overview-grid,
+        .about-layout {
+          grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+        }
+
+        .pricing-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .stat-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        #truth-bar .stat-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        #truth-bar .stat-item {
+          aspect-ratio: auto;
+        }
+
+        .service-preview-grid,
+        .projects-grid,
+        .detail-grid,
+        .about-points {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .service-preview-grid {
+          column-gap: clamp(88px, 9vw, 170px);
+          row-gap: clamp(42px, 5vw, 84px);
+        }
+
+        .projects-grid {
+          column-gap: clamp(64px, 7vw, 120px);
+          align-items: start;
+        }
+
+        .step-list {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 28px;
+        }
+
+        .card-grid {
+          grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1fr);
+          align-items: start;
+        }
+      }
+
+      @media (max-width: 899px) {
+        .container,
+        #faq .container {
+          width: 100%;
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .nav {
+          width: 100%;
+          gap: 0;
+        }
+
+        .brand {
+          flex: 0 1 auto;
+        }
+
+        .nav-toggle {
+          margin-left: auto;
+        }
+
+        .pill,
+        .nav-link,
+        .menu-link,\n        .menu-button,\n        .cta-pill,\n        .ghost-pill {\n          min-height: 42px;\n        }
+
+        .display {
+          max-width: 10ch;
+        }
+
+        .footer-meta {
+          text-align: left;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .fade-in {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav" aria-label="Primary">
+          <div class="brand">
+            <button class="brand-mark-wrap scroll-to-top" type="button" aria-label="Delic Solutions home">
+              <img class="brand-mark" src="images/logomark.png" alt="Delic Solutions logo" />
+            </button>
+          </div>
+
+          <div class="nav-links">
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#solutions">Solutions</a>
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#faq">FAQ</a>
+            <a class="nav-link" href="#contact">Contact</a>
+            <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call</a>
+          </div>
+
+          <button
+            class="menu-button nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <span class="nav-toggle-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <div class="nav-panel" id="mobile-menu">
+            <a class="menu-link" href="#about">About</a>
+            <a class="menu-link" href="#solutions">Solutions</a>
+            <a class="menu-link" href="#projects">Projects</a>
+            <a class="menu-link" href="#faq">FAQ</a>
+            <a class="menu-link" href="#contact">Contact</a>
+            <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <section class="page-section hero-section" id="home" aria-label="Home">
+        <div class="container">
+          <div class="hero-shell">
+            <div class="hero-top fade-in" data-reveal>
+              <h1 class="display hero-headline">
+                <span class="display-line hero-line-rotating">
+                  <span>The Right</span>
+                  <span class="hero-rotator" aria-live="polite">
+                    <span class="hero-rotator-window">
+                      <span class="hero-rotator-track">
+                        <span class="hero-word">Tech</span>
+                        <span class="hero-word">Website</span>
+                        <span class="hero-word">Ads</span>
+                        <span class="hero-word">Automation</span>
+                        <span class="hero-word">Apps</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="display-line">FOR BUSINESS GROWTH.</span>
+              </h1>
+            </div>
+
+            <div class="hero-bottom">
+              <p class="lede hero-copy fade-in" data-reveal>
+                THE WRONG TECH IS COSTING YOUR BUSINESS CUSTOMERS AND MONEY.<br>
+                WE GIVE YOU THE RIGHT TECH STACK AND THE RIGHT WAY TO DEPLOY IT<br>
+                SO THAT YOU WIN MORE CUSTOMERS AND LOSE LESS MONEY.
+              </p>
+              <div class="hero-actions fade-in" data-reveal>
+                <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call</a>
+                <a class="ghost-pill see-our-solutions" href="#solutions">See Our Solutions</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="truth-bar" aria-label="Business truth bar">
+        <div class="container">
+          <div class="stat-grid line-frame fade-in" data-reveal>
+            <div class="stat-item">
+              <strong>$3K/ MO</strong>
+              <span>Average saved from optimized tech stack.</span>
+            </div>
+            <div class="stat-item">
+              <strong>100% ROAS</strong>
+              <span>Return on Meta &amp; Google Ads Spend in 6 months.</span>
+            </div>
+            <div class="stat-item">
+              <strong>10+ HRS</strong>
+              <span>Saved every week from Automation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="about" aria-label="About">
+        <div class="container">
+          <div class="section-head fade-in" data-reveal>
+            <p class="eyebrow">About</p>
+            <h2 class="section-title solutions-title">
+              THE RIGHT TECH TO<br>
+              ACCELERATE SUCCESS<br>
+              AND REDUCE LOSSES.
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="problem" aria-label="The Problem">
+        <div class="container">
+          <div class="problem-grid">
+            <div class="section-head fade-in" data-reveal>
+              <p class="eyebrow">The Problem</p>
+              <h2 class="section-title problem-title">YOUR TECH MIGHT BE COSTING YOU.</h2>
+              <p class="lede problem-lede">
+                YOU'RE PAYING FOR TOOLS THAT DON'T WORK TOGETHER, MISSING AUTOMATIONS THAT COULD SAVE YOU HOURS, AND RUNNING ADS TO A WEBSITE THAT DOESN'T CONVERT. THE DAMAGE IS REAL. LOST CUSTOMERS, WASTED MONEY, AND A BUSINESS THAT CAN'T GROW THE WAY IT SHOULD.
+              </p>
+              <div class="hero-actions">
+                <a class="ghost-pill problem-audit-btn" href="#contact">Get a Free Audit →</a>
+              </div>
+            </div>
+
+            <div class="line-frame problem-checklist fade-in" data-reveal>
+              <div class="line-item">
+                <span>Diagnostic Checklist</span>
+                <h3>Paying for software you barely use</h3>
+              </div>
+              <div class="line-item">
+                <h3>Customers slipping through the cracks</h3>
+              </div>
+              <div class="line-item">
+                <h3>Marketing that goes nowhere</h3>
+              </div>
+              <div class="line-item">
+                <h3>No clear picture of what's working</h3>
+              </div>
+              <div class="line-item">
+                <h3>Gut feeling something is off but no idea what</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="solutions-overview" aria-label="Services overview">
+        <div class="container">
+          <div class="section-head fade-in" data-reveal>
+            <p class="eyebrow">THE SOLUTIONS</p>
+          </div>
+
+          <div class="service-preview-grid line-frame">
+            <article class="service-preview fade-in" data-reveal>
+              <h3>Tech Stack Audit</h3>
+              <p class="copy">
+                We diagnose your tech, find what's broken, what's wasting money, and what's
+                missing. Start with a free overview or go deep with a full audit.
+              </p>
+              <p class="microcopy">Free Complimentary Audit / From $1,000</p>
+              <a class="service-link" href="#service-audit">Learn More →</a>
+            </article>
+
+            <article class="service-preview fade-in" data-reveal>
+              <h3>Digitals Ads &amp; Lead Gen</h3>
+              <p class="copy">
+                We build and manage paid ad campaigns on Meta, Google, and TikTok that
+                bring real customers to your door. You pay the platforms. We make it work.
+              </p>
+              <p class="microcopy">From $500 setup / $500–$1,200/month management</p>
+              <a class="service-link" href="#service-marketing">Learn More →</a>
+            </article>
+
+            <article class="service-preview fade-in" data-reveal>
+              <h3>Websites &amp; Apps</h3>
+              <p class="copy">
+                A fast, professional website built to convert visitors into customers. From
+                simple 5-page sites to custom builds with full automation.
+              </p>
+              <p class="microcopy">From $1,500 one-time / $300/month maintenance</p>
+              <a class="service-link" href="#service-web">Learn More →</a>
+            </article>
+
+            <article class="service-preview fade-in" data-reveal>
+              <h3>AI &amp; Automation</h3>
+              <p class="copy">
+                We build automations that eliminate manual work — lead follow-up,
+                appointment booking, reminders, and reporting — so your business runs while
+                you focus on growth.
+              </p>
+              <p class="microcopy">From $500 one-time / $300/month management</p>
+              <a class="service-link" href="#service-automation">Learn More →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="process" aria-label="How It Works">
+        <div class="container">
+          <div class="section-head fade-in" data-reveal>
+            <p class="eyebrow">How It Works</p>
+            <h2 class="section-title">Simple from day one.</h2>
+          </div>
+
+          <div class="step-list line-frame">
+            <article class="step-item fade-in" data-reveal>
+              <p class="step-number">01</p>
+              <h3>Get Your Free Audit</h3>
+              <p class="copy">
+                We take a high-level look at your tech, your marketing, and your business
+                to find where you're losing money and customers.
+              </p>
+            </article>
+            <article class="step-item fade-in" data-reveal>
+              <p class="step-number">02</p>
+              <h3>We Build Your Plan</h3>
+              <p class="copy">
+                You get a clear, plain-English breakdown of what we recommend, what it
+                costs, and what you'll get. No jargon, no surprises.
+              </p>
+            </article>
+            <article class="step-item fade-in" data-reveal>
+              <p class="step-number">03</p>
+              <h3>We Build It Fast</h3>
+              <p class="copy">
+                Most projects have a first deliverable within 48 hours. We move fast
+                because your time is your most valuable asset.
+              </p>
+            </article>
+            <article class="step-item fade-in" data-reveal>
+              <p class="step-number">04</p>
+              <h3>We Stick Around</h3>
+              <p class="copy">
+                Unlike agencies that disappear after launch, we offer ongoing support so
+                your tech keeps working as your business grows.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="home-cta" aria-label="Call to action">
+        <div class="container">
+          <div class="cta-band fade-in" data-reveal>
+            <div>
+              <h2 class="kicker-title">Stop letting bad tech hold your business back.</h2>
+            </div>
+            <div class="contact-copy">
+              <p class="lede">
+                Book a free 30-minute call. No pitch, no pressure. Just clarity.
+              </p>
+              <div class="hero-actions">
+                <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="solutions" aria-label="Solutions">
+        <div class="container">
+          <div class="service-detail-layout">
+            <div class="section-head fade-in" data-reveal>
+              <p class="eyebrow">Solutions</p>
+              <h2 class="section-title">Clear offers. Clear pricing. Clear outcomes.</h2>
+            </div>
+
+            <div>
+              <article class="detail-section fade-in" data-reveal id="service-audit">
+                <div class="detail-panel">
+                  <p class="eyebrow">Start Here</p>
+                  <h3 class="service-headline">Find out exactly what's wrong with your tech.</h3>
+                  <p class="copy">
+                    Most small businesses don't know what they don't know. Our audit is the
+                    fastest way to get clarity on what's working, what's broken, and what's
+                    costing you money — without committing to anything.
+                  </p>
+                  <div class="detail-grid">
+                    <div class="pricing-box">
+                      <span class="pricing-label">Complimentary Audit</span>
+                      <h4>Free</h4>
+                      <p>
+                        High-level overview of your current tech stack, marketing, and
+                        digital presence. Delivered as a 30-minute call with a summary
+                        report. Identifies your biggest gaps and quick wins.
+                      </p>
+                    </div>
+                    <div class="pricing-box">
+                      <span class="pricing-label">Full Audit</span>
+                      <h4>$1,000 flat / $100/hour for complex scope</h4>
+                      <p>
+                        Deep dive into every tool, subscription, and system. Full written
+                        report with prioritized recommendations and a clear action plan.
+                        Includes a 60-minute debrief call.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="hero-actions">
+                    <a class="cta-pill" href="#contact">Get Your Free Audit →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="detail-section fade-in" data-reveal id="service-marketing">
+                <div class="detail-panel">
+                  <p class="eyebrow">Get More Customers</p>
+                  <h3 class="service-headline">
+                    A marketing system that brings customers to you.
+                  </h3>
+                  <p class="copy">
+                    We build and manage paid ad campaigns that generate real leads for your
+                    business. You pay the ad platforms directly. We handle everything else —
+                    strategy, setup, creative direction, optimization, and reporting. We
+                    only work with businesses we know we can deliver results for.
+                  </p>
+                  <div class="qualification-box">
+                    <span class="pricing-label">Who qualifies</span>
+                    <p>
+                      Average sale value $1,000+, profit margin 30%+, committed to 6 months
+                      minimum
+                    </p>
+                  </div>
+                  <div class="pricing-grid">
+                    <div class="pricing-box">
+                      <span class="pricing-label">Starter</span>
+                      <h4>1 Platform (Meta, Google, or TikTok)</h4>
+                      <p>Setup: $500 one-time</p>
+                      <p>Management: $500/month or 10% of ad spend — whichever is higher</p>
+                      <p>Minimum ad spend: $1,000/month (paid directly to platform)</p>
+                      <p>Best for: Businesses new to paid ads, testing one channel</p>
+                    </div>
+                    <div class="pricing-box">
+                      <span class="pricing-label">Growth</span>
+                      <h4>2 Platforms</h4>
+                      <p>Setup: $900 one-time</p>
+                      <p>Management: $900/month or 10% of ad spend — whichever is higher</p>
+                      <p>Minimum ad spend: $1,000/month per platform</p>
+                      <p>Best for: Businesses ready to scale across two channels</p>
+                    </div>
+                    <div class="pricing-box">
+                      <span class="pricing-label">Scale</span>
+                      <h4>3 Platforms</h4>
+                      <p>Setup: $1,200 one-time</p>
+                      <p>Management: $1,200/month or 10% of ad spend — whichever is higher</p>
+                      <p>Minimum ad spend: $1,000/month per platform</p>
+                      <p>Best for: Businesses serious about dominating their market</p>
+                    </div>
+                  </div>
+                  <p class="timeline">
+                    Paid ads take 90 days to fully optimize. Month 1 is data gathering.
+                    Month 2 is optimization. Month 3+ is when results accelerate. We only
+                    take clients who understand this and are committed to the process.
+                  </p>
+                  <div class="hero-actions">
+                    <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="detail-section fade-in" data-reveal id="service-web">
+                <div class="detail-panel">
+                  <p class="eyebrow">Your Digital Foundation</p>
+                  <h3 class="service-headline">A website that works as hard as you do.</h3>
+                  <p class="copy">
+                    Your website is your most important sales tool. We build fast,
+                    professional, mobile-optimized websites that turn visitors into leads —
+                    not just digital brochures that look nice and do nothing.
+                  </p>
+                  <div class="pricing-grid">
+                    <div class="pricing-box">
+                      <span class="pricing-label">Pricing</span>
+                      <h4>Basic 5-page website</h4>
+                      <p>
+                        $1,500 one-time — Home, About, Services, Contact, and one additional
+                        page. Mobile optimized, fast loading, SEO ready.
+                      </p>
+                    </div>
+                    <div class="pricing-box">
+                      <span class="pricing-label">Pricing</span>
+                      <h4>Custom website with automation</h4>
+                      <p>
+                        $3,000–$8,000 one-time — Multi-page site with lead capture, CRM
+                        integration, appointment booking, automated follow-up, and custom
+                        functionality.
+                      </p>
+                    </div>
+                    <div class="pricing-box">
+                      <span class="pricing-label">Pricing</span>
+                      <h4>Monthly maintenance</h4>
+                      <p>
+                        $300/month — Updates, security, performance monitoring, and priority
+                        support.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="hero-actions">
+                    <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="detail-section fade-in" data-reveal id="service-automation">
+                <div class="detail-panel">
+                  <p class="eyebrow">Work Smarter</p>
+                  <h3 class="service-headline">
+                    Let your business run while you focus on growth.
+                  </h3>
+                  <p class="copy">
+                    Manual work is the silent killer of small business growth. Every hour
+                    you spend on follow-ups, reminders, scheduling, and reporting is an hour
+                    not spent on growing your business. We build automations that handle it
+                    all — while you sleep.
+                  </p>
+                  <div class="detail-grid">
+                    <div class="pricing-box">
+                      <span class="pricing-label">What we automate</span>
+                      <ul class="automation-list">
+                        <li>Lead capture and instant follow-up</li>
+                        <li>Appointment booking and reminders</li>
+                        <li>Customer onboarding sequences</li>
+                        <li>Review request automation</li>
+                        <li>Monthly reporting dashboards</li>
+                        <li>CRM setup and management</li>
+                      </ul>
+                    </div>
+                    <div class="pricing-box automation-pricing">
+                      <span class="pricing-label">Pricing</span>
+                      <p>Simple Automation: $500 - $1,500 (one time)</p>
+                      <p>Complex Automation: $1,500 - $5,000</p>
+                      <p>Monthly Management &amp; Updates: $300 - $500 / month</p>
+                    </div>
+                  </div>
+                  <div class="hero-actions">
+                    <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="projects" aria-label="Projects">
+        <div class="container">
+          <div class="section-head fade-in" data-reveal>
+            <p class="eyebrow">Projects</p>
+            <h2 class="section-title">Show and Prove</h2>
+          </div>
+
+          <div class="projects-grid">
+            <div class="project-column fade-in" data-reveal>
+              <h3 class="project-column-title">Websites</h3>
+              <div class="project-list">
+                <div class="project-item">
+                  <a href="https://frontle.com" target="_blank" rel="noreferrer">Frontle</a>
+                </div>
+                <div class="project-item">
+                  <a href="https://vinie.app" target="_blank" rel="noreferrer">Vinie</a>
+                </div>
+                <div class="project-item">
+                  <a href="https://bibleblessings.app" target="_blank" rel="noreferrer">Bible Blessings</a>
+                </div>
+                <div class="project-item">Unikkfoods</div>
+                <div class="project-item">Carebeam</div>
+              </div>
+            </div>
+
+            <div class="project-column fade-in" data-reveal>
+              <h3 class="project-column-title">Mobile Apps</h3>
+              <div class="project-list">
+                <div class="project-item">
+                  <a
+                    href="https://apps.apple.com/app/frontle/id6759473567"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Frontle
+                  </a>
+                </div>
+                <div class="project-item">
+                  <a
+                    href="https://apps.apple.com/app/bibleblessings-app/id6759862016"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Bible Blessings
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq" aria-label="FAQ">
+        <div class="container">
+          <div class="section-head fade-in" data-reveal>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">Straight answers before you commit.</h2>
+          </div>
+
+          <div class="faq-list">
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What is Silent Tech Failure?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    Silent Tech Failure is what happens when your tech is broken, missing,
+                    or misaligned — and you don't even know it. You're paying for tools that
+                    don't work, missing automations that could save you hours, and running
+                    marketing to a website that doesn't convert. The result is lost
+                    customers, wasted money, and a business that can't grow.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Where do I start?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    Start with our free Complimentary Audit. It's a 30-minute call where we
+                    take a high-level look at your tech and identify your biggest gaps and
+                    quick wins. No commitment, no pitch — just clarity.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How long does it take to see results from paid ads?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    Honestly — 90 days minimum. Month 1 is data gathering. Month 2 is
+                    optimization. Month 3 is when results start to accelerate. We only work
+                    with clients who commit to at least 6 months so we can deliver real,
+                    sustainable results.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Do you guarantee results?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    We don't make guarantees no one can honestly keep. What we do guarantee
+                    is a professionally built and managed campaign, full transparency on
+                    where every dollar goes, active optimization based on real data, and an
+                    honest conversation if something isn't working.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What kinds of businesses do you work with?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    We work with established small businesses doing at least $150,000 in
+                    annual revenue with an average sale value of $1,000 or more. For paid
+                    ads specifically, we only take clients whose business model can
+                    realistically generate 2x return on their total investment within 6
+                    months. If you don't qualify we'll tell you upfront and point you in the
+                    right direction.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Do I have to sign a long contract?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    For paid ads we require a 6-month minimum commitment — this is the
+                    honest minimum time needed to deliver real results. For other services,
+                    terms vary by project. We'll always be clear upfront.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How much do I need to budget for ads?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    Our minimum ad spend is $1,000/month per platform — paid directly to
+                    Meta, Google, or TikTok. This is separate from our management fee. You
+                    need a realistic budget to get realistic results.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What platforms do you run ads on?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    We run ads on Meta (Facebook and Instagram), Google Search, and TikTok.
+                    We recommend starting with one platform, proving results, then scaling
+                    to additional platforms.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Where are you based?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    We're based in Houston, Texas and work with clients locally and remotely
+                    across the US. Our team is distributed globally.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="faq-item fade-in" data-reveal>
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How do I get started?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  <p>
+                    Book a free 30-minute call at hello@delic.solutions or click the "Book
+                    a Free Call" button anywhere on this site. We'll learn about your
+                    business, tell you honestly if and how we can help, and take it from
+                    there.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="contact" aria-label="Contact">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-copy fade-in" data-reveal>
+              <p class="eyebrow">Let's Talk</p>
+              <h2 class="contact-display">Book your free<br>30-minute call.</h2>
+              <p class="lede">
+                No pitch. No pressure. Just an honest conversation about your business and
+                whether we can help.
+              </p>
+              <div class="hero-actions">
+                <a class="cta-pill calendly-trigger" href="https://calendly.com/delicsolutions/30min">Book a Free Call</a>
+              </div>
+            </div>
+
+            <div class="contact-card fade-in" data-reveal>
+              <div class="card-shell">
+                <div class="card-grid">
+                  <div class="card-block">
+                    <span class="card-label">Delic Solutions</span>
+                    <p class="card-title">Beat Silent Tech Failure</p>
+                    <p>
+                      Prefer email? Reach us at hello@delic.solutions. We respond to all
+                      emails within 24 hours.
+                    </p>
+                  </div>
+                  <div class="card-block">
+                    <span class="card-label">Book your call</span>
+                    <p>
+                      Free 30-min call · No commitment · Houston &amp; Remote
+                    </p>
+                  </div>
+                </div>
+                <div class="card-block">
+                  <span class="card-label">Start here</span>
+                  <div class="contact-actions">
+                    <a
+                      class="cta-pill"
+                      href="mailto:hello@delic.solutions?subject=Free%2030-minute%20call"
+                    >
+                      Email to Book
+                    </a>
+                    <a class="ghost-pill" href="#solutions">Review Solutions</a>
+                  </div>
+                  <div class="contact-detail-list">
+                    <div class="contact-detail">
+                      <strong>Email</strong>
+                      <p>hello@delic.solutions</p>
+                    </div>
+                    <div class="contact-detail">
+                      <strong>Response Time</strong>
+                      <p>We respond to all emails within 24 hours.</p>
+                    </div>
+                    <div class="contact-detail">
+                      <strong>Coverage</strong>
+                      <p>Houston, TX and remote clients across the US.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-panel">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <div class="brand">
+                <span class="brand-mark-wrap" aria-hidden="true">
+                  <img class="brand-mark" src="images/logo.png" alt="" />
+                </span>
+              </div>
+              <p class="footer-copy">Tech Solutions for Ambitious Small Businesses.</p>
+            </div>
+
+            <div class="footer-meta">
+              <span>© 2026. Delic.Solution. All rights reserved.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll to top when logo is clicked
+      const scrollToTopBtn = document.querySelector(".scroll-to-top");
+      if (scrollToTopBtn) {
+        scrollToTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      const nav = document.querySelector(".nav");
+      const navToggle = document.querySelector(".nav-toggle");
+      const navPanel = document.querySelector(".nav-panel");
+      const menuLinks = document.querySelectorAll(".menu-link, .nav-panel .cta-pill");
+      const calendlyTriggers = document.querySelectorAll(".calendly-trigger");
+
+      calendlyTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", (event) => {
+          if (!window.Calendly || typeof window.Calendly.initPopupWidget !== "function") {
+            return;
+          }
+
+          event.preventDefault();
+          window.Calendly.initPopupWidget({
+            url: "https://calendly.com/delicsolutions/30min",
+          });
+        });
+      });
+
+      if (nav && navToggle && navPanel) {
+        navToggle.addEventListener("click", () => {
+          const expanded = navToggle.getAttribute("aria-expanded") === "true";
+          navToggle.setAttribute("aria-expanded", String(!expanded));
+          navPanel.classList.toggle("is-open", !expanded);
+        });
+
+        menuLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            navToggle.setAttribute("aria-expanded", "false");
+            navPanel.classList.remove("is-open");
+          });
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!navPanel.classList.contains("is-open")) return;
+          if (nav.contains(event.target)) return;
+          navToggle.setAttribute("aria-expanded", "false");
+          navPanel.classList.remove("is-open");
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          navToggle.setAttribute("aria-expanded", "false");
+          navPanel.classList.remove("is-open");
+        });
+      }
+
+      const heroRotator = document.querySelector(".hero-rotator");
+      const heroRotatorTrack = document.querySelector(".hero-rotator-track");
+
+      if (heroRotator && heroRotatorTrack) {
+        const originalWords = Array.from(heroRotatorTrack.querySelectorAll(".hero-word"));
+
+        if (originalWords.length > 1) {
+          const clone = originalWords[0].cloneNode(true);
+          heroRotatorTrack.appendChild(clone);
+
+          let activeIndex = 0;
+          let wordHeight = originalWords[0].offsetHeight;
+
+          const applyHeroWordPosition = (withTransition) => {
+            heroRotatorTrack.style.transition = withTransition
+              ? "transform 540ms cubic-bezier(0.22, 1, 0.36, 1)"
+              : "none";
+            heroRotatorTrack.style.transform = `translateY(-${activeIndex * wordHeight}px)`;
+          };
+
+          const measureHeroWordSize = () => {
+            wordHeight = originalWords[0].offsetHeight;
+            const widestWord = originalWords.reduce(
+              (max, word) => Math.max(max, word.scrollWidth),
+              0
+            );
+            const fontSize = parseFloat(window.getComputedStyle(heroRotator).fontSize) || 0;
+            const buffer = Math.max(22, fontSize * 0.22);
+            heroRotator.style.width = `${widestWord + buffer}px`;
+            applyHeroWordPosition(false);
+          };
+
+          measureHeroWordSize();
+
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.setInterval(() => {
+              activeIndex += 1;
+              applyHeroWordPosition(true);
+
+              if (activeIndex === originalWords.length) {
+                window.setTimeout(() => {
+                  activeIndex = 0;
+                  applyHeroWordPosition(false);
+                }, 560);
+              }
+            }, 2400);
+          }
+
+          window.addEventListener("resize", measureHeroWordSize);
+        }
+      }
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        revealItems.forEach((item) => item.classList.add("fade-in"));
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      const faqTriggers = document.querySelectorAll(".faq-trigger");
+
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const expanded = trigger.getAttribute("aria-expanded") === "true";
+          const content = trigger.nextElementSibling;
+
+          faqTriggers.forEach((otherTrigger) => {
+            const otherContent = otherTrigger.nextElementSibling;
+            if (otherTrigger !== trigger) {
+              otherTrigger.setAttribute("aria-expanded", "false");
+              if (otherContent) otherContent.classList.remove("is-open");
+            }
+          });
+
+          trigger.setAttribute("aria-expanded", String(!expanded));
+          if (content) content.classList.toggle("is-open", !expanded);
+        });
+      });
+
+      const root = document.documentElement;
+      let targetX = window.innerWidth / 2;
+      let targetY = window.innerHeight * 0.3;
+      let currentX = targetX;
+      let currentY = targetY;
+      let swirlAngle = 0;
+
+      if (prefersReducedMotion) {
+        document.addEventListener("mousemove", (event) => {
+          root.style.setProperty("--cursor-x", `${event.clientX}px`);
+          root.style.setProperty("--cursor-y", `${event.clientY}px`);
+          root.style.setProperty("--cursor-swirl-x", `${event.clientX}px`);
+          root.style.setProperty("--cursor-swirl-y", `${event.clientY}px`);
+        });
+      } else {
+        const animateCursorGlow = () => {
+          currentX += (targetX - currentX) * 0.065;
+          currentY += (targetY - currentY) * 0.065;
+          swirlAngle += 0.03;
+
+          const orbitX = 58;
+          const orbitY = 34;
+          const swirlX = currentX + Math.cos(swirlAngle) * orbitX;
+          const swirlY = currentY + Math.sin(swirlAngle * 1.15) * orbitY;
+
+          root.style.setProperty("--cursor-x", `${currentX.toFixed(1)}px`);
+          root.style.setProperty("--cursor-y", `${currentY.toFixed(1)}px`);
+          root.style.setProperty("--cursor-swirl-x", `${swirlX.toFixed(1)}px`);
+          root.style.setProperty("--cursor-swirl-y", `${swirlY.toFixed(1)}px`);
+
+          window.requestAnimationFrame(animateCursorGlow);
+        };
+
+        document.addEventListener("mousemove", (event) => {
+          targetX = event.clientX;
+          targetY = event.clientY;
+        });
+
+        window.requestAnimationFrame(animateCursorGlow);
+      }
+    </script>
+  </body>
+</html>
